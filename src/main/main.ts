@@ -2,6 +2,7 @@ import { app, BrowserWindow, ipcMain, Menu, Notification, Tray, nativeImage, she
 import path from 'node:path';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import { execFile } from 'node:child_process';
 import { Hub } from './hub';
 import { hasGame, launchGame } from './oyunAc';
 import { initActivity, configureActivity, getActivity, runningApps, stopActivity, type ActivityConfig } from './activity';
@@ -651,6 +652,44 @@ app.on('web-contents-created', (_e, wc) => {
   });
 });
 
+/**
+ * v1.72.5: exe yolu (Kovan.exe) değişmediği için Windows görev çubuğuna sabitlenmiş kısayolda eski simgeyi
+ * önbellekten göstermeyi sürdürüyordu. Her sürümde bir kez: sabitlenmiş/masaüstü kısayollarına dokunup
+ * (değişti say) Windows'un kendi simge önbelleği yenileme aracını (ie4uinit -show) çalıştırır.
+ */
+function simgeOnbellegiYenile() {
+  const isaret = path.join(app.getPath('userData'), 'simge-onbellegi.txt');
+  try {
+    if (fs.readFileSync(isaret, 'utf8').trim() === app.getVersion()) return;
+  } catch {
+    /* ilk kez */
+  }
+  try {
+    fs.writeFileSync(isaret, app.getVersion());
+  } catch {
+    return;
+  }
+  const simdi = new Date();
+  const klasorler = [
+    path.join(app.getPath('appData'), 'Microsoft', 'Internet Explorer', 'Quick Launch', 'User Pinned', 'TaskBar'),
+    path.join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs'),
+    app.getPath('desktop'),
+  ];
+  for (const k of klasorler) {
+    try {
+      for (const ad of fs.readdirSync(k)) if (/^(kovan|naphian)\b.*\.lnk$/i.test(ad)) fs.utimesSync(path.join(k, ad), simdi, simdi);
+    } catch {
+      /* klasör yok */
+    }
+  }
+  try {
+    const arac = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'ie4uinit.exe');
+    if (fs.existsSync(arac)) execFile(arac, ['-show'], { windowsHide: true, timeout: 20000 }, () => {});
+  } catch {
+    /* yenilenemedi: yeniden başlatınca düzelir */
+  }
+}
+
 app.whenReady().then(async () => {
   // v1.63.0: açılış ekranı her şeyden önce görünsün (gizli başlatmada gösterilmez)
   if (!process.argv.includes('--hidden')) acilisAc(app.getVersion(), winIconPath());
@@ -668,6 +707,7 @@ app.whenReady().then(async () => {
       /* okunamadı: kayıtlı ayar kalsın */
     }
   }
+  if (!isDev && process.platform === 'win32') setTimeout(simgeOnbellegiYenile, 8000);
   session.defaultSession.setPermissionRequestHandler((_wc, permission, cb) => {
     cb(['media', 'display-capture', 'notifications', 'clipboard-sanitized-write', 'fullscreen'].includes(permission));
   });
