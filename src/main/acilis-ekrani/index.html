@@ -9,20 +9,13 @@
      v1.73: zemin en son kullanılan temanın rengi (?bg=…&acik=1, acilis.ts verir). Videonun lacivert zemini
      #anahtar süzgeciyle siyaha çekilir; koyu temada "screen" ile, açık temada tersine çevrilip "multiply" ile
      tema zeminine karışır. Böylece logonun çevresinde kutu görünmez. İşi ekran kartı yapar. */
-  :root { --zemin: #0b1325; --yazi: #7d8aa6; --surum: #4e5a74; }
-  html.acik { --yazi: rgba(0, 0, 0, .55); --surum: rgba(0, 0, 0, .38); }
+  :root { --zemin: #0b1325; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--zemin); cursor: default; user-select: none; -webkit-app-region: drag; }
   body { animation: gir .25s ease-out both; }
   @keyframes gir { from { opacity: 0 } }
-  /* video kenarları zeminle aynı renkte; logo pencere kenarına yapışmasın diye biraz küçük ve ortada */
-  video { position: absolute; left: 7%; top: 2%; width: 86%; height: auto; display: block; filter: url(#anahtar); mix-blend-mode: screen; }
+  /* logo pencere kenarına yapışmasın diye biraz küçük ve tam ortada. v1.73.3: alttaki durum yazısı ve sürüm kaldırıldı (Enes istedi) */
+  video { position: absolute; left: 7%; top: 50%; transform: translateY(-50%); width: 86%; height: auto; display: block; filter: url(#anahtar); mix-blend-mode: screen; }
   html.acik video { filter: url(#anahtar-acik) invert(1) hue-rotate(180deg); mix-blend-mode: multiply; }
-  .alt {
-    position: absolute; left: 26px; right: 26px; bottom: 18px;
-    display: flex; justify-content: space-between; align-items: baseline;
-    font: 12px/1 "Segoe UI", system-ui, sans-serif; color: var(--yazi); letter-spacing: .01em;
-  }
-  #v { color: var(--surum); font-variant-numeric: tabular-nums; }
 </style>
 <script>
   // son temanın rengi, sayfa çizilmeden önce
@@ -50,11 +43,7 @@
   </feComponentTransfer>
 </filter></svg>
 <video src="acilis.mp4" poster="ilk-kare.webp" autoplay muted loop playsinline disablepictureinpicture></video>
-<div class="alt"><span id="d">Başlatılıyor…</span><span id="v"></span></div>
 <script>
-  var s = new URLSearchParams(location.search).get('v');
-  if (s) document.getElementById('v').textContent = 'v' + s;
-  window.durum = function (t) { document.getElementById('d').textContent = t + '…'; };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('video').removeAttribute('autoplay');
 </script>
 </body>

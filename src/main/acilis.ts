@@ -29,7 +29,7 @@ function acikMi(renk: string) {
 }
 
 /** Açılış ekranını açar (ana pencereden önce çağrılır). zemin: en son kullanılan temanın zemin rengi (v1.73) */
-export function acilisAc(surum: string, simge?: string, zemin = ZEMIN) {
+export function acilisAc(simge?: string, zemin = ZEMIN) {
   if (pencere) return;
   if (!/^#[0-9a-f]{6}$/i.test(zemin)) zemin = ZEMIN;
   acildi = Date.now();
@@ -52,16 +52,11 @@ export function acilisAc(surum: string, simge?: string, zemin = ZEMIN) {
   pencere.on('closed', () => (pencere = null));
   pencere.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   pencere.webContents.on('will-navigate', (e) => e.preventDefault());
-  pencere.loadFile(path.join(klasor(), 'index.html'), { query: { v: surum, bg: zemin, acik: acikMi(zemin) ? '1' : '0' } }).catch(() => {});
+  pencere.loadFile(path.join(klasor(), 'index.html'), { query: { bg: zemin, acik: acikMi(zemin) ? '1' : '0' } }).catch(() => {});
 }
 
 export const acilisAcik = () => !!pencere && !pencere.isDestroyed();
 
-/** Açılış ekranındaki durum yazısı */
-export function acilisDurum(yazi: string) {
-  if (!acilisAcik()) return;
-  pencere!.webContents.executeJavaScript(`window.durum&&window.durum(${JSON.stringify(yazi)})`).catch(() => {});
-}
 
 /** Açılış ekranını kapatır. En az 3 sn görünür kalır (v1.73.1, Enes istedi; önce ~0,9 sn idi). Ana pencere bu sırada arkada yüklenir. */
 export function acilisKapat(sonra?: () => void) {
