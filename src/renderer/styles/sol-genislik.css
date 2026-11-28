@@ -1,0 +1,41 @@
+/* v1.75: sol paneli (kanallar / özel mesajlar) sürükleyerek genişletme tutamağı.
+   Panelle içerik arasındaki boşluğun ortasında durur; yer kaplamaz (eksi kenar boşluğu). */
+.sol-tutamak {
+  --t: 8px;
+  flex: none;
+  width: var(--t);
+  margin: 0 calc((var(--t) + var(--gap, 0px)) / -2);
+  position: relative;
+  z-index: 6;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.sol-tutamak::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s ease 0.1s;
+}
+.sol-tutamak:hover::after,
+.sol-tutamak:focus-visible::after,
+.sol-tutamak.surukleniyor::after {
+  opacity: 0.7;
+}
+/* sürüklerken imleç her yerde aynı kalsın, yazılar seçilmesin */
+body.sol-suruklen,
+body.sol-suruklen * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+/* tutamak araya girdiği için eski "panelden sonraki içerik" kuralları burada da geçerli */
+.sol-tutamak + .content {
+  border-radius: 0;
+}

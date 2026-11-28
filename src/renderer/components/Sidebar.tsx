@@ -18,6 +18,7 @@ import { SiteViewers } from './SiteView';
 import { ChannelGlyph, ChannelBannerBg } from './OdaResmi';
 import { isToolChannel } from '../../shared/protocol';
 import { useSite } from '../lib/site';
+import { IS_MOBILE } from '../lib/mobil';
 import { Banner, NameText } from './profile/ProfileCard';
 import { focusProfileSection } from './profile/ProfileEditor';
 import { activeCustom, type ProfileExtra } from '../../shared/profile';
@@ -669,11 +670,17 @@ export function UserPanel() {
   );
 }
 
+/** v1.75: sol panelin en dar / en geniş hali (piksel) */
+export const SIDE_MIN = 220;
+export const SIDE_MAX = 480;
+const sideClamp = (w: number) => Math.round(Math.min(SIDE_MAX, Math.max(SIDE_MIN, w)));
+
 export function Sidebar() {
   const current = useStore((s) => s.current);
   const c = useStore((s) => (s.current !== 'home' ? s.communities[s.current] : undefined));
+  const sideWidth = useStore((s) => s.settings.sideWidth);
   return (
-    <aside className="sidebar">
+    <aside className="sidebar" style={sideWidth && !IS_MOBILE ? { width: sideClamp(sideWidth) } : undefined}>
       {current === 'home' || !c || c.dm ? <HomeSidebar /> : <ChannelSidebar c={c} />}
       <VoicePanel />
       <ListenAlongBar />
@@ -813,3 +820,74 @@ function HomeSidebar() {
 }
 
 export { ChannelGlyph as ChannelIcon };
+
+/**
+ * v1.75: sol panelin sağ kenarındaki sürükleme tutamağı. Sürüklerken genişlik doğrudan
+ * öğeye yazılır (akıcı olsun), bırakınca ayarlara kaydedilir. Çift tık varsayılana döndürür.
+ */
+export function SideResizer() {
+  const [drag, setDrag] = useState(false);
+  if (IS_MOBILE) return null;
+  const aside = (el: HTMLElement) => el.parentElement?.querySelector<HTMLElement>(':scope > .sidebar') ?? null;
+  const down = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    const el = e.currentTarget;
+    const side = aside(el);
+    if (!side) return;
+    e.preventDefault();
+    // olaylar pencereden dinlenir: imleç tutamaktan kaçsa (ya da yakalama düşse) de sürükleme sürer
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch {
+      /* yakalanamadıysa pencere dinleyicisi yeter */
+    }
+    const x0 = e.clientX;
+    const w0 = side.getBoundingClientRect().width;
+    let w = w0;
+    setDrag(true);
+    document.body.classList.add('sol-suruklen');
+    const move = (ev: PointerEvent) => {
+      w = sideClamp(w0 + ev.clientX - x0);
+      side.style.width = w + 'px';
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      window.removeEventListener('blur', up);
+      document.body.classList.remove('sol-suruklen');
+      setDrag(false);
+      if (Math.abs(w - w0) >= 1) updateSettings({ sideWidth: w });
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    window.addEventListener('blur', up);
+  };
+  const reset = (e: React.MouseEvent<HTMLDivElement>) => {
+    const side = aside(e.currentTarget);
+    if (side) side.style.width = '';
+    updateSettings({ sideWidth: 0 });
+  };
+  const key = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const side = aside(e.currentTarget);
+    if (!side) return;
+    e.preventDefault();
+    const step = e.shiftKey ? 40 : 10;
+    updateSettings({ sideWidth: sideClamp(side.getBoundingClientRect().width + (e.key === 'ArrowRight' ? step : -step)) });
+  };
+  return (
+    <div
+      className={cx('sol-tutamak', drag && 'surukleniyor')}
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Sol paneli genişlet ya da daralt"
+      title="Sürükleyerek genişlet ya da daralt · çift tıkla eski haline dön"
+      tabIndex={0}
+      onPointerDown={down}
+      onDoubleClick={reset}
+      onKeyDown={key}
+    />
+  );
+}

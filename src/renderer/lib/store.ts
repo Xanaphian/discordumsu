@@ -144,6 +144,8 @@ export interface Settings {
   dmPrivacy: DmPrivacy;
   /** listenin üstüne sabitlenen özel mesajlar (sanal topluluk kimliği) */
   pinnedDms: ID[];
+  /** v1.75: sol panelin (kanallar / özel mesajlar) sürüklenerek seçilen genişliği; 0 = varsayılan */
+  sideWidth: number;
   /** görünüm göçü: 2 = Destan teması varsayılan oldu (v1.7), 3 = site altını (v1.14), 4 = site temaları (v1.16) */
   lookRev: number;
 }
@@ -247,6 +249,7 @@ export const DEFAULT_SETTINGS: Settings = {
   streamerMuteSounds: false,
   dmPrivacy: 'all',
   pinnedDms: [],
+  sideWidth: 0,
   lookRev: 4,
 };
 
