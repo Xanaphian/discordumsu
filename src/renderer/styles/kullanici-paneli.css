@@ -152,3 +152,16 @@ html .user-panel::after {
 .user-panel .up-controls .up-dev.open .up-chev {
   color: var(--text);
 }
+
+/* v1.78.2 üzerine gelince yalnız içteki kutu değil, afişli üst kısmın tamamı
+   (kenarlara kadar) koyulaşır; içte ayrı açık çerçeve kalmaz. */
+.user-panel .up-me:hover {
+  background: transparent;
+}
+.user-panel .up-top::after {
+  transition: background-color 0.12s;
+}
+.user-panel .up-top:hover::after,
+.user-panel .up-top:has(.up-me:focus-visible)::after {
+  background-color: rgba(6, 10, 22, 0.38);
+}
