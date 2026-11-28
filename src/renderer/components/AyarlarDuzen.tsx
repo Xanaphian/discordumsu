@@ -55,6 +55,8 @@ export function AyarKabugu({ nav, tab, setTab, children, footer }: { nav: AyarKa
   const [basliklar, setBasliklar] = useState<Baslik[]>([]);
   const [etkin, setEtkin] = useState(0);
   const bekleyen = useRef<string | null>(null);
+  // alt bölüme tıklanınca o bölüm seçili kalsın: sayfa sona dayanınca kaydırma son başlığı seçiyordu
+  const secilen = useRef<number | null>(null);
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
@@ -79,6 +81,7 @@ export function AyarKabugu({ nav, tab, setTab, children, footer }: { nav: AyarKa
     if (!root) return;
     mainRef.current!.scrollTop = 0;
     setEtkin(0);
+    secilen.current = null;
     let raf = 0;
     const topla = () => {
       cancelAnimationFrame(raf);
@@ -102,6 +105,7 @@ export function AyarKabugu({ nav, tab, setTab, children, footer }: { nav: AyarKa
   const kaydir = () => {
     const main = mainRef.current;
     if (!main || !basliklar.length) return;
+    if (secilen.current != null) return setEtkin(secilen.current);
     const ust = main.getBoundingClientRect().top + main.clientHeight * 0.35;
     let i = 0;
     basliklar.forEach((b, j) => b.el.getBoundingClientRect().top <= ust && (i = j));
@@ -205,7 +209,12 @@ export function AyarKabugu({ nav, tab, setTab, children, footer }: { nav: AyarKa
                   {on && !mobile && basliklar.length > 1 && (
                     <div className="an-alt">
                       {basliklar.map((b, i) => (
-                        <button key={i} className={cx('an-alt-item', i === etkin && 'an-on')} onClick={() => b.el.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+                        <button key={i} className={cx('an-alt-item', i === etkin && 'an-on')} onClick={() => {
+                            secilen.current = i;
+                            setEtkin(i);
+                            b.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                          }}
+                        >
                           {b.text}
                         </button>
                       ))}
@@ -218,7 +227,15 @@ export function AyarKabugu({ nav, tab, setTab, children, footer }: { nav: AyarKa
           {!sq && footer}
         </div>
       </nav>
-      <main className="settings-main scroll-thin" ref={mainRef} onScroll={kaydir}>
+      <main
+        className="settings-main scroll-thin"
+        ref={mainRef}
+        onScroll={kaydir}
+        onWheel={() => (secilen.current = null)}
+        onTouchMove={() => (secilen.current = null)}
+        onKeyDown={() => (secilen.current = null)}
+        onMouseDown={() => (secilen.current = null)}
+      >
         {mobile && (
           <button className="settings-mob-back" onClick={() => setMobPage(false)}>
             ‹ {cur?.label || 'Ayarlar'}
