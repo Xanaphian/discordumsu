@@ -1,33 +1,53 @@
 /* v1.75: sol paneli (kanallar / özel mesajlar) sürükleyerek genişletme tutamağı.
    Panelle içerik arasındaki boşluğun ortasında durur; yer kaplamaz (eksi kenar boşluğu). */
 .sol-tutamak {
-  --t: 8px;
+  /* v1.76.1: tutma alanı daha geniş (14 px), kolay bulunsun */
+  --t: 14px;
   flex: none;
   width: var(--t);
   margin: 0 calc((var(--t) + var(--gap, 0px)) / -2);
   position: relative;
-  z-index: 6;
+  z-index: 20;
   cursor: col-resize;
   touch-action: none;
   outline: none;
 }
+/* üzerine gelince boydan boya belirgin çizgi */
 .sol-tutamak::after {
   content: '';
   position: absolute;
-  top: 10px;
-  bottom: 10px;
+  top: 6px;
+  bottom: 6px;
   left: 50%;
-  width: 2px;
+  width: 3px;
   transform: translateX(-50%);
-  border-radius: 2px;
+  border-radius: 3px;
   background: var(--accent);
   opacity: 0;
-  transition: opacity 0.15s ease 0.1s;
+  transition: opacity 0.12s ease;
+}
+/* ortada her zaman görünen küçük tutamak: buradan tutulduğu anlaşılsın */
+.sol-tutamak::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 36px;
+  transform: translate(-50%, -50%);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.12s ease;
 }
 .sol-tutamak:hover::after,
 .sol-tutamak:focus-visible::after,
 .sol-tutamak.surukleniyor::after {
-  opacity: 0.7;
+  opacity: 1;
+}
+.sol-tutamak:hover::before,
+.sol-tutamak.surukleniyor::before {
+  opacity: 0;
 }
 /* sürüklerken imleç her yerde aynı kalsın, yazılar seçilmesin */
 body.sol-suruklen,
