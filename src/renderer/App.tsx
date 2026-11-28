@@ -5,7 +5,7 @@ import { modKey } from './lib/util';
 import { toggleMute, toggleDeaf, useVoice } from './lib/voice';
 import { TitleBar } from './components/TitleBar';
 import { ServerRail } from './components/ServerRail';
-import { Sidebar } from './components/Sidebar';
+import { Sidebar, SideResizer } from './components/Sidebar';
 import { ChatView, PickerHost } from './components/Chat';
 import { MemberList, DmProfile } from './components/Members';
 import { Modals } from './components/Modals';
@@ -299,6 +299,7 @@ export function App() {
           <HataSiniri name="kenar çubuğu" resetKey={String(where)}>
             <Sidebar />
           </HataSiniri>
+          <SideResizer />
           <div className="content">
             {IS_MOBILE && <MobilGeri />}
             <HataSiniri name="içerik" resetKey={where + ':' + (whereCh || '')}>
