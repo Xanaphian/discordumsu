@@ -50,6 +50,7 @@ import './styles/kullanici-paneli.css';
 import './styles/profil-kose.css';
 import './styles/ayarlar.css';
 import './styles/sol-genislik.css';
+import './styles/yazi-cerceve.css';
 
 hataDinle();
 
