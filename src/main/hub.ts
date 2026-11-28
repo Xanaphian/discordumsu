@@ -536,7 +536,7 @@ export class Hub {
         // aynı kişi aynı ayarla yeniden isterse (pencereyi açıp kapatmak) yeni kod üretilmez
         const same = c.invites.find((i) => i.by === uid && !i.uses && (i.max || 0) === max && !!i.exp === !!age && (!age || Math.abs(i.exp! - (now + age * 1000)) < 600_000));
         if (same) return this.send(s, { t: 'ok', rid: f.rid, data: { code: same.code } }), true;
-        if (c.invites.length >= MAX_INVITES) return this.send(s, { t: 'err', msg: 'Bu toplulukta çok fazla davet var. Ayarlar > Davetler\'den eskilerini sil.', rid: f.rid }), true;
+        if (c.invites.length >= MAX_INVITES) return this.send(s, { t: 'err', msg: 'Bu sunucuda çok fazla davet var. Ayarlar > Davetler\'den eskilerini sil.', rid: f.rid }), true;
         const inv: Invite = { code: this.newInviteCode(), by: uid, at: now, uses: 0 };
         if (age) inv.exp = now + age * 1000;
         if (max) inv.max = max;
@@ -582,7 +582,7 @@ export class Hub {
       c.m112 = 1;
       for (const ch of c.channels) if (ch.type === 'space' && ch.name === 'Kovan Meydanı') ch.name = 'Meydan';
       const owner = this.data.users[c.ownerId]?.pub.name;
-      if (owner && c.name === `${owner} Kovanı`) c.name = `${owner} Topluluğu`;
+      if (owner && c.name === `${owner} Kovanı`) c.name = `${owner} Sunucusu`;
       this.saveComm(c.id);
     }
     // v1.71.3: kendiliğinden kurulan hoş geldin kanalının konusu yeni adla (kullanıcının yazdığı konulara dokunulmaz)
@@ -1246,7 +1246,7 @@ export class Hub {
     const now = Date.now();
     if (c.raidUntil && c.raidUntil > now) {
       const m = Math.max(1, Math.ceil((c.raidUntil - now) / 60_000));
-      return `Bu toplulukta katılma koruması devrede: kısa sürede çok fazla kişi katılmaya çalıştı. ${m} dakika sonra tekrar dene.`;
+      return `Bu sunucuda katılma koruması devrede: kısa sürede çok fazla kişi katılmaya çalıştı. ${m} dakika sonra tekrar dene.`;
     }
     if (c.raidUntil) delete c.raidUntil;
     const g = c.joinGuard;
@@ -1255,7 +1255,7 @@ export class Hub {
       const since = this.data.users[uid]?.since || 1;
       const ageH = (now - since) / 3_600_000;
       if (since > 1 && ageH < g.minAgeH)
-        return `Bu topluluk yalnızca en az ${fmtHours(g.minAgeH)} önce açılmış hesapları kabul ediyor. Yaklaşık ${fmtHours(Math.ceil(g.minAgeH - ageH))} sonra tekrar dene.`;
+        return `Bu sunucu yalnızca en az ${fmtHours(g.minAgeH)} önce açılmış hesapları kabul ediyor. Yaklaşık ${fmtHours(Math.ceil(g.minAgeH - ageH))} sonra tekrar dene.`;
     }
     if (g.perMin) {
       const list = (this.joinTimes.get(c.id) || []).filter((t) => now - t < 60_000);
@@ -1264,7 +1264,7 @@ export class Hub {
         this.joinTimes.delete(c.id);
         this.audit(c, BOT_ID, 'comm.update', c.name, `baskın algılandı: bir dakikada ${list.length} katılım, yeni üyeler ${g.lockMin} dakika durduruldu`);
         this.pushComm(c);
-        return `Bu toplulukta katılma koruması devrede: kısa sürede çok fazla kişi katılmaya çalıştı. ${g.lockMin} dakika sonra tekrar dene.`;
+        return `Bu sunucuda katılma koruması devrede: kısa sürede çok fazla kişi katılmaya çalıştı. ${g.lockMin} dakika sonra tekrar dene.`;
       }
       list.push(now);
       this.joinTimes.set(c.id, list);
@@ -1283,11 +1283,11 @@ export class Hub {
     const m = c.members.find((x) => x.userId === uid);
     if (isNew && am.newMemberWait > 0 && m && Date.now() - m.joinedAt < am.newMemberWait * 60000) {
       const left = Math.ceil((am.newMemberWait * 60000 - (Date.now() - m.joinedAt)) / 60000);
-      return `Yeni üyeler topluluğa katıldıktan ${am.newMemberWait} dakika sonra yazabilir (${left} dk kaldı).`;
+      return `Yeni üyeler sunucuya katıldıktan ${am.newMemberWait} dakika sonra yazabilir (${left} dk kaldı).`;
     }
     const low = content.toLocaleLowerCase('tr');
-    if (am.words.some((w) => w && low.includes(w))) return 'Mesajın topluluğun kelime filtresine takıldı.';
-    if (am.blockLinks && LINK_RE.test(content)) return 'Bu toplulukta bağlantı paylaşımı kapalı.';
+    if (am.words.some((w) => w && low.includes(w))) return 'Mesajın sunucunun kelime filtresine takıldı.';
+    if (am.blockLinks && LINK_RE.test(content)) return 'Bu sunucuda bağlantı paylaşımı kapalı.';
     if (am.maxMentions > 0 && (content.match(MENTION_RE)?.length || 0) > am.maxMentions) return `Bir mesajda en fazla ${am.maxMentions} bahsetme yapabilirsin.`;
     return null;
   }
@@ -1517,7 +1517,7 @@ export class Hub {
     const friends = !!this.data.friends?.[dmChannelId(a, b)]?.ok;
     if (friends) return null;
     if (this.data.dmFriendsOnly?.[b]) return 'Bu kişi yalnızca arkadaşlarından özel mesaj alıyor. Önce arkadaşlık isteği gönder.';
-    if (!this.shareCommunity(a, b)) return 'Bu kişiyle ortak bir topluluğun olmadığı için mesajlaşamazsın.';
+    if (!this.shareCommunity(a, b)) return 'Bu kişiyle ortak bir sunucunun olmadığı için mesajlaşamazsın.';
     return null;
   }
 
@@ -1579,7 +1579,7 @@ export class Hub {
     if (r?.ok) return null;
     // engelleyen ya da engellenen kişiye yeni istek gitmez (bana gelmiş bir isteği kabul etmek serbest)
     if (!direct && !(r && r.from === b) && this.posts.blockedEither(a, b)) return 'Bu kişiye arkadaşlık isteği gönderilemiyor.';
-    if (!direct && !byTag && !r && !this.shareCommunity(a, b)) return 'Ortak bir topluluğunuz yok. Arkadaşlık isteğini onun etiketiyle (ad#kod) gönder.';
+    if (!direct && !byTag && !r && !this.shareCommunity(a, b)) return 'Ortak bir sunucunuz yok. Arkadaşlık isteğini onun etiketiyle (ad#kod) gönder.';
     if (direct || (r && r.from === b)) this.data.friends[key] = { from: r?.from || a, ok: true, ts: Date.now() };
     else this.data.friends[key] = { from: a, ok: false, ts: Date.now() };
     this.saveHub();
@@ -1812,7 +1812,7 @@ export class Hub {
       if (!this.dmAllowed(uid, ch)) {
         const to = String(f.to || '');
         const why = this.data.users[to] && to !== uid ? this.dmBlockReason(uid, to) : null;
-        this.send(s, { t: 'err', msg: why || 'Bu kişiyle ortak bir topluluğun olmadığı için mesajlaşamazsın.', rid: f.rid });
+        this.send(s, { t: 'err', msg: why || 'Bu kişiyle ortak bir sunucunun olmadığı için mesajlaşamazsın.', rid: f.rid });
         return true;
       }
       this.dmTouch(ch, '', uid);
@@ -1833,7 +1833,7 @@ export class Hub {
     switch (f.t) {
       case 'send': {
         if (!this.canMessage(uid, peer)) {
-          const why = this.data.dmFriendsOnly?.[peer] || this.posts.blockedEither(uid, peer) ? this.dmBlockReason(uid, peer)! : 'Bu kişiyle artık ortak bir topluluğunuz yok ve arkadaş değilsiniz, mesaj gönderemezsin.';
+          const why = this.data.dmFriendsOnly?.[peer] || this.posts.blockedEither(uid, peer) ? this.dmBlockReason(uid, peer)! : 'Bu kişiyle artık ortak bir sunucunuz yok ve arkadaş değilsiniz, mesaj gönderemezsin.';
           return this.send(s, { t: 'err', msg: why, nonce: f.nonce }), true;
         }
         if (Date.now() - (s.lastSend[ch] || 0) < 80) return this.send(s, { t: 'err', msg: 'Biraz yavaş yaz.', nonce: f.nonce }), true;
@@ -1953,8 +1953,8 @@ export class Hub {
         const keyOk = !!c && typeof f.key === 'string' && !!c.inviteKey && safeEq(c.inviteKey, f.key);
         if (!c || (!code && !keyOk && !c.listing)) return this.send(s, { t: 'err', msg: 'Davet geçersiz ya da süresi dolmuş.', rid: f.rid });
         if (!c.members.some((m) => m.userId === uid)) {
-          if (c.bans?.some((b) => b.userId === uid)) return this.send(s, { t: 'err', msg: 'Bu topluluktan yasaklandın.', rid: f.rid });
-          if (c.invitesPaused) return this.send(s, { t: 'err', msg: 'Bu topluluk şu an yeni üye kabul etmiyor.', rid: f.rid });
+          if (c.bans?.some((b) => b.userId === uid)) return this.send(s, { t: 'err', msg: 'Bu sunucudan yasaklandın.', rid: f.rid });
+          if (c.invitesPaused) return this.send(s, { t: 'err', msg: 'Bu sunucu şu an yeni üye kabul etmiyor.', rid: f.rid });
           const guardErr = this.joinGuardCheck(c, uid);
           if (guardErr) return this.send(s, { t: 'err', msg: guardErr, rid: f.rid });
           c.members.push({ userId: uid, roles: [], joinedAt: Date.now() });
@@ -2206,9 +2206,9 @@ export class Hub {
       case 'comm.create': {
         if (this.serverMode) {
           const owned = [...this.comms.values()].filter((x) => x.ownerId === uid).length;
-          if (owned >= this.maxOwned) return this.send(s, { t: 'err', msg: `En fazla ${this.maxOwned} topluluk kurabilirsin.`, rid: f.rid });
-        } else if (!s.loopback) return this.send(s, { t: 'err', msg: 'Bu sunucuda topluluk oluşturamazsın.', rid: f.rid });
-        const c = this.createCommunity(uid, cleanName(f.name, 48) || 'Yeni Topluluk', f.color, f.icon, f.template, f.blueprint);
+          if (owned >= this.maxOwned) return this.send(s, { t: 'err', msg: `En fazla ${this.maxOwned} sunucu kurabilirsin.`, rid: f.rid });
+        } else if (!s.loopback) return this.send(s, { t: 'err', msg: 'Bu adreste sunucu oluşturamazsın.', rid: f.rid });
+        const c = this.createCommunity(uid, cleanName(f.name, 48) || 'Yeni Sunucu', f.color, f.icon, f.template, f.blueprint);
         for (const ch of c.channels) if (ch.type === 'site') this.refreshSiteMeta(c.id, ch.id);
         this.send(s, { t: 'comm', c: this.snapshot(c, uid), lastIds: this.lastIdsFor(c, uid) });
         if (f.rid) this.send(s, { t: 'ok', rid: f.rid, data: c.id });
@@ -3326,8 +3326,8 @@ export class Hub {
 
   private seedWelcome(ch: ID) {
     const texts = [
-      '# Naphian\'a hoş geldin! 👋\nBurası senin topluluğun. Topluluklar oluştur, kanallar aç, arkadaşlarını davet et ve gerçek zamanlı sohbet et.',
-      '## Hızlı başlangıç\n- **Arkadaş davet et:** sol üstteki topluluk adına tıkla → *Davet et*. Kodu gönder, karşı taraf *Davetle katıl* ile girer.\n- **Kanal aç:** kategori başlığındaki **+** düğmesi.\n- **Hızlı geçiş:** `Ctrl+K` ile kanallar ve topluluklar arasında atla.\n- **Yanıtla / düzenle / tepki:** mesajın üzerine gel, sağda araç çubuğu çıkar. Kendi son mesajını düzenlemek için boş kutuda `↑` tuşu.',
+      '# Naphian\'a hoş geldin! 👋\nBurası senin sunucun. Sunucular oluştur, kanallar aç, arkadaşlarını davet et ve gerçek zamanlı sohbet et.',
+      '## Hızlı başlangıç\n- **Arkadaş davet et:** sol üstteki sunucu adına tıkla → *Davet et*. Kodu gönder, karşı taraf *Davetle katıl* ile girer.\n- **Kanal aç:** kategori başlığındaki **+** düğmesi.\n- **Hızlı geçiş:** `Ctrl+K` ile kanallar ve sunucular arasında atla.\n- **Yanıtla / düzenle / tepki:** mesajın üzerine gel, sağda araç çubuğu çıkar. Kendi son mesajını düzenlemek için boş kutuda `↑` tuşu.',
       '## Biçimlendirme\n**kalın**, *italik*, __altı çizili__, ~~üstü çizili~~, `satır içi kod`, ||spoiler|| ve\n```js\nconst xanaphian = "hızlı ve hafif";\n```\n> Alıntı da yapabilirsin.',
       '## Güncellemeler\nYeni sürüm çıktığında üst çubukta **Güncelle** düğmesi belirir. Tek tıkla indirip yeniden başlatır, tekrar kurulum dosyası indirmen gerekmez. Ayarlar → *Güncellemeler* bölümünden elle de denetleyebilirsin.',
     ];
@@ -3479,12 +3479,12 @@ export class Hub {
     const cleaned = cleanImportedCommunity(head?.comm, uid);
     if (typeof cleaned === 'string') return cleaned;
     const c: StoredCommunity = cleaned;
-    if (this.comms.has(c.id)) return 'Bu topluluk zaten sunucuda.';
+    if (this.comms.has(c.id)) return 'Bu sunucu zaten sunucuda.';
     const msgDir = path.join(this.dir, 'messages');
     // kanal kimliği başka bir topluluğun kanalıyla ya da var olan bir mesaj dosyasıyla çakışamaz
     if (c.channels.some((ch) => this.chanToComm.has(ch.id) || fs.existsSync(path.join(msgDir, ch.id + '.ndjson')))) return 'Kanal kimlikleri çakışıyor.';
     const owned = [...this.comms.values()].filter((x) => x.ownerId === uid).length;
-    if (owned >= this.maxOwned) return `En fazla ${this.maxOwned} topluluk kurabilirsin.`;
+    if (owned >= this.maxOwned) return `En fazla ${this.maxOwned} sunucu kurabilirsin.`;
     // kullanıcılar: sunucuda olmayanlar sahipsiz eklenir; ilk bağlandıklarında kendi gizli anahtarlarıyla sahiplenirler
     const memberIds = new Set(c.members.map((m) => m.userId));
     const known = new Set<ID>();

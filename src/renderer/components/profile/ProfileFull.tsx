@@ -217,9 +217,9 @@ export function ProfileFull({
     },
     comms: {
       icon: <Home size={18} />,
-      title: isMe ? 'Toplulukların' : 'Topluluklar',
-      full: isMe ? undefined : 'Ortak topluluklar',
-      sub: comms.length ? `${comms.length} topluluk` : 'Henüz yok',
+      title: isMe ? 'Sunucuların' : 'Sunucular',
+      full: isMe ? undefined : 'Ortak sunucular',
+      sub: comms.length ? `${comms.length} sunucu` : 'Henüz yok',
       n: comms.length,
     },
     about: {
@@ -384,7 +384,7 @@ export function ProfileFull({
                   </Fact>
                 )}
                 {member && (
-                  <Fact icon={<DoorOpen size={14} />} label="Toplulukta">
+                  <Fact icon={<DoorOpen size={14} />} label="Sunucuda">
                     {fmtDay(member.joinedAt)}
                   </Fact>
                 )}
@@ -522,7 +522,7 @@ export function ProfileFull({
                 />
               ))}
 
-            {tab === 'comms' && !isMe && comms.length > 0 && <Label count={comms.length}>Ortak topluluklar</Label>}
+            {tab === 'comms' && !isMe && comms.length > 0 && <Label count={comms.length}>Ortak sunucular</Label>}
             {tab === 'comms' &&
               (comms.length ? (
                 <div className="xp-people">
@@ -546,7 +546,7 @@ export function ProfileFull({
                   ))}
                 </div>
               ) : (
-                <Empty icon={<Home size={22} />} title={isMe ? 'Henüz bir topluluğun yok' : 'Ortak topluluğunuz yok'} />
+                <Empty icon={<Home size={22} />} title={isMe ? 'Henüz bir sunucun yok' : 'Ortak sunucunuz yok'} />
               ))}
           </div>
         </main>

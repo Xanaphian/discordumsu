@@ -38,9 +38,9 @@ export function Onboarding({ onBack, baslangic = 0, onFinish }: { onBack?: () =>
           <>
             <Logo size={64} />
             <h1>Naphian'a hoş geldin</h1>
-            <p>Arkadaşlarınla topluluklar kur, kanallarda yazış, sesli sohbet et. Hızlı ve hafif; bilgisayarın kapalıyken de toplulukların açık kalır.</p>
+            <p>Arkadaşlarınla sunucular kur, kanallarda yazış, sesli sohbet et. Hızlı ve hafif; bilgisayarın kapalıyken de sunucuların açık kalır.</p>
             <ul className="ob-list">
-              <li>Topluluklar, kategoriler, metin / ses / duyuru kanalları</li>
+              <li>Sunucular, kategoriler, metin / ses / duyuru kanalları</li>
               <li>Yanıtlar, tepkiler, bahsetmeler, dosya paylaşımı, markdown</li>
               <li>Roller ve yetkiler, üye listesi, durum göstergeleri</li>
               <li>Tek tuşla uygulama içi güncelleme</li>
@@ -57,7 +57,7 @@ export function Onboarding({ onBack, baslangic = 0, onFinish }: { onBack?: () =>
         ) : (
           <>
             <h1>Seni nasıl çağıralım?</h1>
-            <p>Bu ad ve görünüm, katıldığın tüm topluluklarda görünür. Sonradan Ayarlar'dan değiştirebilirsin.</p>
+            <p>Bu ad ve görünüm, katıldığın tüm sunucularda görünür. Sonradan Ayarlar'dan değiştirebilirsin.</p>
             <button className="ob-avatar" onClick={() => file.current?.click()} title="Profil resmi seç">
               <Avatar user={{ name: name || '?', color, avatar }} size={96} />
               <span className="ob-avatar-edit">Resim seç</span>

@@ -186,7 +186,7 @@ export function ProfileEditor() {
       <div className="pe-top">
         <div>
           <h1>Profilim</h1>
-          <p className="pe-lead">Kartını, ismini ve avatarını istediğin gibi tasarla. Değişiklikler kaydettiğinde tüm topluluklarında görünür.</p>
+          <p className="pe-lead">Kartını, ismini ve avatarını istediğin gibi tasarla. Değişiklikler kaydettiğinde tüm sunucularında görünür.</p>
         </div>
       </div>
       <nav className="pe-tabs">

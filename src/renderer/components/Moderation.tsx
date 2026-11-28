@@ -56,7 +56,7 @@ export function memberMenu(c: Community, me: string, uid: string, opts: { noProf
       .filter((x) => !x.dm && x.id !== c.id && can(x, me, Perm.CREATE_INVITE) && !x.members.some((mm) => mm.userId === uid))
       .slice(0, 15);
     items.push({
-      label: 'Topluluğa davet et',
+      label: 'Sunucuya davet et',
       sub: invites.map((x) => ({ label: x.name, onClick: () => inviteTo(uid, x.id, name) })),
       disabled: !invites.length,
     });
@@ -64,7 +64,7 @@ export function memberMenu(c: Community, me: string, uid: string, opts: { noProf
     if (!fr) items.push({ label: 'Arkadaş ekle', onClick: () => addFriend(uid) });
     else if (fr.state === 'in') items.push({ label: 'Arkadaşlık isteğini kabul et', onClick: () => acceptFriend(uid) });
     else if (fr.state === 'out') items.push({ label: 'İsteği geri çek', onClick: () => removeFriend(uid) });
-    else items.push({ label: 'Arkadaşlıktan çıkar', danger: true, onClick: () => confirmDialog(`${name} arkadaşlıktan çıkarılsın mı?`, 'Ortak topluluğunuz varsa yine yazışabilirsiniz.', () => removeFriend(uid), 'Çıkar') });
+    else items.push({ label: 'Arkadaşlıktan çıkar', danger: true, onClick: () => confirmDialog(`${name} arkadaşlıktan çıkarılsın mı?`, 'Ortak sunucunuz varsa yine yazışabilirsiniz.', () => removeFriend(uid), 'Çıkar') });
     const muted = st.settings.userVolumes?.[uid] === 0;
     items.push({ label: 'Sesini kapat', checked: muted, onClick: () => (setUserVolume(uid, muted ? 100 : 0), toast(muted ? `${name} yeniden duyuluyor` : `${name} artık sana sessiz`, 'ok')) });
     const blocked = st.settings.blocked.includes(uid);
@@ -131,12 +131,12 @@ export async function callUser(uid: string) {
 async function inviteTo(uid: string, cid: string, name: string) {
   const code = makeInvite(cid);
   const comm = useStore.getState().communities[cid];
-  if (!code) return toast('Bu topluluk için davet oluşturulamadı.', 'err');
+  if (!code) return toast('Bu sunucu için davet oluşturulamadı.', 'err');
   await openDm(uid);
   const st = useStore.getState();
   const ch = st.communities[st.current]?.dm === uid ? st.chanByComm[st.current] : undefined;
   if (!ch) return;
-  sendMessage(ch, `${comm?.name || 'Topluluğuma'} gel: ${code}`);
+  sendMessage(ch, `${comm?.name || 'Sunucuma'} gel: ${code}`);
   toast(`${name} kişisine davet gönderildi`, 'ok');
 }
 
@@ -168,7 +168,7 @@ export function ModerateModal({ cid, uid, action }: { cid: string; uid: string; 
   if (!c) return null;
   const name = displayName(c, uid, users);
   const u = users[uid] || c.users[uid];
-  const title = { kick: `${name} topluluktan atılsın mı?`, ban: `${name} yasaklansın mı?`, timeout: `${name} için zaman aşımı`, nick: uid === me ? 'Takma adını değiştir' : `${name} için takma ad` }[action];
+  const title = { kick: `${name} sunucudan atılsın mı?`, ban: `${name} yasaklansın mı?`, timeout: `${name} için zaman aşımı`, nick: uid === me ? 'Takma adını değiştir' : `${name} için takma ad` }[action];
   const submit = () => {
     if (action === 'kick') cmd(cid, { t: 'member.kick', cid, userId: uid, reason: reason.trim() || undefined });
     if (action === 'ban') cmd(cid, { t: 'member.ban', cid, userId: uid, reason: reason.trim() || undefined, purgeHours: purge });
@@ -197,7 +197,7 @@ export function ModerateModal({ cid, uid, action }: { cid: string; uid: string; 
           <label className="field">
             <span>Takma ad</span>
             <input autoFocus value={nick} maxLength={32} placeholder={u?.name} onChange={(e) => setNick(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && submit()} />
-            <small className="note">Sadece bu toplulukta görünür. Boş bırakırsan kullanıcı adı kullanılır.</small>
+            <small className="note">Sadece bu sunucuda görünür. Boş bırakırsan kullanıcı adı kullanılır.</small>
           </label>
         )}
         {action === 'timeout' && (
@@ -276,7 +276,7 @@ export function NotifyModal({ cid, chId }: { cid: string; chId?: string }) {
         <label className="field">
           <span>Ayarlanan</span>
           <select value={target} onChange={(e) => setTarget(e.target.value)}>
-            <option value={cid}>Tüm topluluk</option>
+            <option value={cid}>Tüm sunucu</option>
             {chans.map((x) => (
               <option key={x.id} value={x.id}>
                 #{x.name}
@@ -287,7 +287,7 @@ export function NotifyModal({ cid, chId }: { cid: string; chId?: string }) {
         <div className="set-row">
           <div className="set-row-text">
             <div className="set-row-title">
-              <BellOff size={15} /> {isComm ? 'Topluluğu sessize al' : 'Kanalı sessize al'}
+              <BellOff size={15} /> {isComm ? 'Sunucuyu sessize al' : 'Kanalı sessize al'}
             </div>
             <div className="set-row-sub">Sessizdeyken bildirim gelmez, okunmamış işareti soluk görünür. Bahsetme rozetleri yine sayılır.</div>
           </div>
@@ -298,8 +298,8 @@ export function NotifyModal({ cid, chId }: { cid: string; chId?: string }) {
             <button key={id || 'def'} className={cx('radio-opt', level === id && 'on')} onClick={() => setNotifyOverride(target, (id || null) as NotifyLevel | null)}>
               <span className="radio" />
               <div>
-                <b>{id === '' && !isComm ? 'Topluluk ayarını kullan' : t}</b>
-                <span>{id === '' && !isComm ? 'Topluluk için seçtiğin ayar geçerli olur.' : sub}</span>
+                <b>{id === '' && !isComm ? 'Sunucu ayarını kullan' : t}</b>
+                <span>{id === '' && !isComm ? 'Sunucu için seçtiğin ayar geçerli olur.' : sub}</span>
               </div>
             </button>
           ))}
@@ -310,7 +310,7 @@ export function NotifyModal({ cid, chId }: { cid: string; chId?: string }) {
               <div className="set-row-title">
                 <AtSign size={15} /> @everyone ve @here bildirimlerini bastır
               </div>
-              <div className="set-row-sub">Bu toplulukta herkese yapılan bahsetmeler seni bildirimle rahatsız etmez.</div>
+              <div className="set-row-sub">Bu sunucuda herkese yapılan bahsetmeler seni bildirimle rahatsız etmez.</div>
             </div>
             <Toggle
               value={s.suppressEveryone.includes(cid)}

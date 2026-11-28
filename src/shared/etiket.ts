@@ -67,7 +67,7 @@ export function parseTag(input: string): ParsedTag {
   const i = s.lastIndexOf('#');
   if (i < 0) {
     if (s.includes('/') || /^KVN-/i.test(s))
-      return { ok: false, error: 'Bu bir topluluk davet kodu. Davetler için sol menüdeki + > Topluluğa katıl kısmını kullan.' };
+      return { ok: false, error: 'Bu bir sunucu davet kodu. Davetler için sol menüdeki + > Sunucuya katıl kısmını kullan.' };
     return { ok: false, error: 'Adın sonuna # ve kodu da ekle, ör. ' + (s.slice(0, 24) || 'ad') + '#1234' };
   }
   const name = s.slice(0, i).trim();

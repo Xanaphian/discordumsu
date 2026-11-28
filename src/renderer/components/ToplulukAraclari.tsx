@@ -3,12 +3,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ShieldCheck, ShieldAlert, Search, Users, Compass, Hash, Volume2, Megaphone, ChevronLeft, LoaderCircle, Link2, FolderClosed, Check, ArrowRight, RefreshCw,
 } from 'lucide-react';
-import { useStore, cmd, toast, homeRequest, selectCommunity, createCommunity, openModal } from '../lib/store';
-import { Avatar, CommunityIcon, Toggle } from './Common';
+import { useStore, cmd, toast, homeRequest, selectCommunity, createCommunity, openModal, realCommunities } from '../lib/store';
+import { Avatar, CommunityIcon } from './Common';
 import { Row } from './Settings';
 import { Banner } from './profile/ProfileCard';
 import { cx, readableColor } from '../lib/util';
-import { Perm, type Community } from '../../shared/protocol';
+import { Perm, can, type Community } from '../../shared/protocol';
 import {
   DEFAULT_GUARD, EXPLORE_CATS, catLabel, fmtHours, templateCode, blueprintFromDiscord,
   type JoinGuard, type ExploreItem, type ExploreCat, type TemplateSummary,
@@ -38,7 +38,7 @@ export function JoinGuardTab({ c }: { c: Community }) {
     <>
       <h1>Katılma Koruması</h1>
       <p className="note">
-        Toplu saldırılara (baskın) ve yeni açılmış sahte hesaplara karşı. Kurallar topluluğun sunucusunda uygulanır, davet bağlantısı elden ele geçse de
+        Toplu saldırılara (baskın) ve yeni açılmış sahte hesaplara karşı. Kurallar Naphian merkezinde uygulanır, davet bağlantısı elden ele geçse de
         aşılamaz.
       </p>
       {locked ? (
@@ -84,7 +84,7 @@ export function JoinGuardTab({ c }: { c: Community }) {
       </Row>
 
       <h3>Baskın koruması</h3>
-      <Row title="Katılım hızı sınırı" sub="Bir dakikada bundan fazla kişi katılmaya çalışırsa topluluk kendiliğinden yeni üye almayı durdurur.">
+      <Row title="Katılım hızı sınırı" sub="Bir dakikada bundan fazla kişi katılmaya çalışırsa sunucu kendiliğinden yeni üye almayı durdurur.">
         <select className="mini-select" value={g.perMin} onChange={(e) => save({ perMin: Number(e.target.value) })}>
           <option value={0}>Sınırsız</option>
           {[3, 5, 10, 20, 50].map((n) => (
@@ -183,7 +183,7 @@ export function ExploreView() {
     setErr('');
     homeRequest<{ data: ExploreItem[] }>({ t: 'explore', rid: '' })
       .then((r) => setItems(Array.isArray(r.data) ? r.data : []))
-      .catch((e) => (setItems([]), setErr(e?.message === 'Zaman aşımı' || !e?.message ? 'Sunucu yanıt vermedi.' : e.message)));
+      .catch((e) => (setItems([]), setErr(e?.message === 'Zaman aşımı' || !e?.message ? 'Naphian yanıt vermedi.' : e.message)));
   };
   useEffect(load, []);
   const shown = useMemo(() => {
@@ -199,13 +199,20 @@ export function ExploreView() {
     for (const x of items || []) m[x.cat] = (m[x.cat] || 0) + 1;
     return m;
   }, [items]);
+  // v1.74: yönettiğin ama henüz Keşfet'te olmayan sunucular (boş sayfada tek tıkla paylaşmak için)
+  const communities = useStore((s) => s.communities);
+  const me = useStore((s) => s.me.id);
+  const shareable = useMemo(
+    () => realCommunities(communities).filter((c) => !c.listing && can(c, me, Perm.MANAGE_COMMUNITY)),
+    [communities, me],
+  );
   const join = async (it: ExploreItem) => {
     if (it.joined) return selectCommunity(it.id);
     setBusy(it.id);
     try {
       const r = await homeRequest<{ data: string }>({ t: 'join', cid: it.id, rid: '' });
       selectCommunity(r.data);
-      toast(`${it.name} topluluğuna katıldın!`, 'ok');
+      toast(`${it.name} sunucusuna katıldın!`, 'ok');
     } catch (e) {
       toast((e as Error).message, 'err');
     }
@@ -216,13 +223,13 @@ export function ExploreView() {
       <header className="ex-hero">
         <div className="ex-hero-text">
           <h1>
-            <Compass size={24} /> Toplulukları keşfet
+            <Compass size={24} /> Sunucuları keşfet
           </h1>
-          <p>Herkese açık topluluklar. Davet gerekmez, beğendiğine tek tıkla katıl.</p>
+          <p>Herkese açık sunucular. Davet gerekmez, beğendiğine tek tıkla katıl.</p>
         </div>
         <label className="ex-search">
           <Search size={16} />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Topluluk, oyun ya da konu ara" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Sunucu, oyun ya da konu ara" />
         </label>
       </header>
       <nav className="ex-cats">
@@ -253,15 +260,67 @@ export function ExploreView() {
       ) : (
         <div className="ex-empty">
           <Compass size={34} />
-          <b>{err || (q || cat !== 'all' ? 'Aramana uyan topluluk yok' : 'Henüz listelenen topluluk yok')}</b>
-          <span>Kendi topluluğunu listelemek için: Topluluk ayarları → Keşfet.</span>
+          <b>{err || (q || cat !== 'all' ? 'Aramana uyan sunucu yok' : 'Henüz listelenen sunucu yok')}</b>
+          {!q && cat === 'all' && !err && !shareable.length && <span>Sunucu sahipleri sunucularını burada paylaşınca görünür.</span>}
+          {!q && cat === 'all' && !!shareable.length && (
+            <div className="kz-list">
+              <span>Kendi sunucunu tek tıkla paylaş, herkes bulup katılabilsin:</span>
+              {shareable.map((c) => (
+                <KesfetPaylas key={c.id} c={c} compact onShared={() => setTimeout(load, 700)} />
+              ))}
+            </div>
+          )}
         </div>
       )}
     </section>
   );
 }
 
-/** Topluluk ayarları → Keşfet: listeleme anahtarı ve kartın önizlemesi */
+/** v1.74: tek tuşla Keşfet'te paylaş (Sunucu ayarları ve Keşfet'in boş hali) */
+export function KesfetPaylas({ c, compact, onShared, onSee }: { c: Community; compact?: boolean; onShared?: () => void; onSee?: () => void }) {
+  const on = !!c.listing;
+  const share = () => {
+    if (!cmd(c.id, { t: 'comm.listing', cid: c.id, listing: { cat: c.listing?.cat || 'sohbet', at: Date.now() } })) return;
+    toast(`${c.name} artık Keşfet'te.`, 'ok');
+    onShared?.();
+  };
+  const stop = () => cmd(c.id, { t: 'comm.listing', cid: c.id, listing: null });
+  return (
+    <div className={cx('kz-card', on && 'on', compact && 'compact')}>
+      <CommunityIcon c={c} size={compact ? 36 : 46} />
+      <div className="kz-text">
+        <b>{compact ? c.name : on ? "Sunucun Keşfet'te paylaşılıyor" : "Sunucunu Keşfet'te paylaş"}</b>
+        <span>
+          {on
+            ? 'Herkes Keşfet sayfasında bulup davet olmadan katılabilir.'
+            : compact
+              ? `${c.members.length} üye`
+              : 'Herkes Keşfet sayfasında bulabilsin, davet olmadan tek tıkla katılabilsin.'}
+        </span>
+      </div>
+      {on ? (
+        <div className="kz-actions">
+          {onSee && (
+            <button className="btn ghost sm" onClick={onSee}>
+              Keşfet'te gör
+            </button>
+          )}
+          <button className="btn ghost sm" onClick={stop}>
+            Paylaşmayı durdur
+          </button>
+        </div>
+      ) : (
+        <button className="btn primary kz-btn" onClick={share}>
+          <Compass size={15} /> Keşfet'te paylaş
+        </button>
+      )}
+    </div>
+  );
+}
+
+export const seeExplore = () => (openModal(null), selectCommunity('explore'));
+
+/** Sunucu ayarları → Keşfet: listeleme anahtarı ve kartın önizlemesi */
 export function ListingTab({ c }: { c: Community }) {
   const online = useStore((s) => c.members.filter((m) => m.userId === s.me.id || (s.presence[m.userId] && s.presence[m.userId] !== 'offline')).length);
   const on = !!c.listing;
@@ -275,10 +334,8 @@ export function ListingTab({ c }: { c: Community }) {
   return (
     <>
       <h1>Keşfet</h1>
-      <p className="note">Listelenen topluluklar herkesin görebildiği Keşfet sayfasında çıkar ve davet olmadan katılınabilir. Katılma koruması yine geçerlidir.</p>
-      <Row title="Keşfette listele" sub={on ? 'Topluluğun şu an Keşfet sayfasında görünüyor.' : 'Kapalıyken yalnız davetle katılınır.'}>
-        <Toggle value={on} onChange={(v) => set(v ? { cat, at: Date.now() } : null)} />
-      </Row>
+      <KesfetPaylas c={c} onSee={seeExplore} />
+      <p className="note">Paylaşılan sunucular herkesin görebildiği Keşfet sayfasında çıkar ve davet olmadan katılınabilir. Katılma koruması yine geçerlidir.</p>
       <Row title="Kategori" sub="Keşfet'te hangi başlık altında görünsün.">
         <select className="mini-select" value={cat} disabled={!on} onChange={(e) => set({ cat: e.target.value as ExploreCat, at: Date.now() })}>
           {EXPLORE_CATS.map((x) => (
@@ -293,7 +350,7 @@ export function ListingTab({ c }: { c: Community }) {
         <ExploreCard it={it} preview />
         <div className="ex-tips">
           <p>Kart, sunucu profilindeki afişi, kısa tanıtımı ve etiketleri kullanır.</p>
-          {!p.tagline && !c.description && <p className="warn">Kısa tanıtım ya da açıklama yok; insanlar ne topluluğu olduğunu anlamayabilir.</p>}
+          {!p.tagline && !c.description && <p className="warn">Kısa tanıtım ya da açıklama yok; insanlar ne sunucusu olduğunu anlamayabilir.</p>}
           <button className="btn ghost sm" onClick={() => openModal({ type: 'commSettings', cid: c.id, tab: 'profile' })}>
             Sunucu profilini düzenle
           </button>
@@ -337,7 +394,7 @@ export function TemplateImport({ onBack, onDone }: { onBack: () => void; onDone:
       const cid = await createCommunity(name.trim() || tpl.name, '#c8aa6e', undefined, tpl.blueprint);
       const c = useStore.getState().communities[cid];
       if (c && tpl.blueprint.channels.length > 2 && c.channels.length <= 3)
-        toast('Topluluk kuruldu ama sunucu şablonu tanımadı; sunucunun güncellenmesi gerekiyor.', 'err');
+        toast('Sunucu kuruldu ama Naphian merkezi şablonu tanımadı; merkezin güncellenmesi gerekiyor.', 'err');
       else toast('Şablondan kuruldu. Kanallar ve roller hazır!', 'ok');
       onDone();
     } catch (e) {
@@ -392,7 +449,7 @@ export function TemplateImport({ onBack, onDone }: { onBack: () => void; onDone:
             </div>
           </div>
           <label className="field">
-            <span>Topluluk adı</span>
+            <span>Sunucu adı</span>
             <input value={name} maxLength={48} onChange={(e) => setName(e.target.value)} />
           </label>
           <div className="tp-cols">
@@ -445,7 +502,7 @@ export function TemplateImport({ onBack, onDone }: { onBack: () => void; onDone:
           </button>
         ) : (
           <button className="btn primary" disabled={busy} onClick={create}>
-            {busy ? <LoaderCircle size={16} className="spin" /> : 'Topluluğu kur'}
+            {busy ? <LoaderCircle size={16} className="spin" /> : 'Sunucuyu kur'}
           </button>
         )}
       </div>

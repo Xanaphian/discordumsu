@@ -138,7 +138,7 @@ function ConnectionTab() {
       <h1>Bağlantı</h1>
       <div className="info-card">
         <div className="ic-row">
-          <span>Sunucu</span>
+          <span>Naphian bağlantısı</span>
           <b className={home?.status === 'online' ? 'ok' : ''}>
             {home?.status === 'online' && <CircleCheck size={14} />} {stText(home?.status)}
           </b>
@@ -149,24 +149,24 @@ function ConnectionTab() {
         </div>
       </div>
       <p className="note">
-        Toplulukların, mesajların ve dosyaların sunucuda durur; bilgisayarın kapalıyken de arkadaşların sohbet etmeye devam eder. Sesli sohbet ve ekran paylaşımı kişiler arasında doğrudan akar.
+        Sunucuların, mesajların ve dosyaların Naphian merkezinde durur; bilgisayarın kapalıyken de arkadaşların sohbet etmeye devam eder. Sesli sohbet ve ekran paylaşımı kişiler arasında doğrudan akar.
       </p>
       {others.length > 0 && (
         <>
-          <h3>Bağlı olduğun diğer sunucular</h3>
+          <h3>Bağlı olduğun diğer adresler</h3>
           <div className="list-card">
             {others.map((c) => (
               <div key={c.host} className="lc-row">
                 <span className={cx('dot', c.status)} />
                 <div className="lc-text">
-                  <b>{c.hubName ? `${c.hubName} sunucusu` : c.host}</b>
+                  <b>{c.hubName ? c.hubName : c.host}</b>
                   <span>
                     {c.host} · {c.status === 'online' ? 'bağlı' : c.status === 'connecting' ? 'bağlanıyor' : 'çevrimdışı'}
                   </span>
                 </div>
                 <button
                   className="btn ghost sm"
-                  onClick={() => confirmDialog('Bu sunucuyu unut?', 'Bu sunucudaki topluluklar listenden kalkar. Tekrar katılmak için davet gerekir.', () => forgetHost(c.host), 'Unut')}
+                  onClick={() => confirmDialog('Bu adresi unut?', 'Bu adresteki sunucular listenden kalkar. Tekrar katılmak için davet gerekir.', () => forgetHost(c.host), 'Unut')}
                 >
                   Unut
                 </button>
@@ -184,7 +184,7 @@ function AppTab() {
   return (
     <>
       <h1>Uygulama ve Kısayollar</h1>
-      <Row title="Kapatınca tepside çalış" sub="Pencereyi kapatınca Naphian arka planda çalışmaya devam eder; topluluğuna gelenler sohbet edebilir.">
+      <Row title="Kapatınca tepside çalış" sub="Pencereyi kapatınca Naphian arka planda çalışmaya devam eder; sunucuna gelenler sohbet edebilir.">
         <Toggle value={s.closeToTray} onChange={(v) => updateSettings({ closeToTray: v })} />
       </Row>
       <Row title="Bilgisayar açılınca başlat" sub="Windows oturumu açıldığında Naphian tepside başlar.">
@@ -244,7 +244,7 @@ function UpdatesTab() {
         </>
       )}
       <p className="note">
-        Güncellemeler GitHub üzerinden yayınlanır. Yeni sürüm çıktığında üst çubukta <b>Güncelle</b> düğmesi belirir; bir kez tıklayınca indirilir, ikinci tıklamada uygulama yeniden başlayıp kendini günceller. İndirdiğin güncelleme, yeniden başlatmadan uygulamadan çıkarsan da kurulur. Verilerin ve toplulukların korunur.
+        Güncellemeler GitHub üzerinden yayınlanır. Yeni sürüm çıktığında üst çubukta <b>Güncelle</b> düğmesi belirir; bir kez tıklayınca indirilir, ikinci tıklamada uygulama yeniden başlayıp kendini günceller. İndirdiğin güncelleme, yeniden başlatmadan uygulamadan çıkarsan da kurulur. Verilerin ve sunucuların korunur.
       </p>
       <div className="btn-row">
         <button className="btn ghost sm" onClick={() => (close(), setHomeTab('news'))}>
@@ -269,10 +269,10 @@ const KATLAR: AyarKat[] = [
   { id: 'hesap', label: 'Hesabım', group: 'Hesap', icon: CircleUserRound, kw: 'Hesap bilgileri|Görünen ad|Etiket|Kullanıcı adı|E-posta|Şifre|Giriş bilgileri|Hesap anahtarı|Anahtarı yenile|Hesap durumu|Misafir hesap|Çıkış yap' },
   { id: 'profile', label: 'Profilim', group: 'Hesap', icon: IdCard, kw: 'Profil resmi|Avatar|Afiş|Arka plan|Hakkımda|Renk|Çerçeve|Bağlı hesaplar' },
   { id: 'privacy', label: 'Gizlilik ve Güvenlik', group: 'Hesap', icon: ShieldCheck, kw: 'Yazıyor bilgisini gönder|Bağlantıları açmadan önce sor|Özel mesajlar|Engellenen kullanıcılar' },
-  { id: 'connection', label: 'Bağlantı', group: 'Hesap', icon: Server, kw: 'Sunucu|Adres|Bağlı olduğun diğer sunucular' },
+  { id: 'connection', label: 'Bağlantı', group: 'Hesap', icon: Server, kw: 'Naphian bağlantısı|Adres|Bağlı olduğun diğer adresler' },
   { id: 'appearance', label: 'Görünüm', group: 'Uygulama', icon: Paintbrush, kw: 'Tema|Vurgu rengi|Yerleşim|Mesaj stili|Yazı boyutu|Arka plan dokusu|Pil dostu mod|Sıkışık mod|Hareketi azalt|Yakınlaştırma' },
   { id: 'voice', label: 'Ses ve Görüntü', group: 'Uygulama', icon: Mic, kw: 'Mikrofon|Kulaklık|Hoparlör|Mikrofon testi|Giriş modu|Bas-konuş tuşu|Hassasiyet eşiği|Ses işleme|Gürültü engelleme|Yankı engelleme|Otomatik kazanç|Ses kalitesi|Kamera|Görüntümü aynala|Ekran paylaşımı|Çözünürlük|Kare hızı|Bilgisayar sesini de paylaş|Görüntü kodeği|Kişi ses seviyeleri' },
-  { id: 'notifications', label: 'Bildirimler', group: 'Uygulama', icon: Bell, kw: 'Masaüstü bildirimleri|Arayüz sesleri|Bildirimde mesaj içeriğini göster|Topluluk ve kanal istisnaları|Sustur' },
+  { id: 'notifications', label: 'Bildirimler', group: 'Uygulama', icon: Bell, kw: 'Masaüstü bildirimleri|Arayüz sesleri|Bildirimde mesaj içeriğini göster|Sunucu ve kanal istisnaları|Sustur' },
   { id: 'chat', label: 'Sohbet', group: 'Uygulama', icon: MessageSquare, kw: 'Görselleri sohbette göster|Bağlantı önizlemelerini göster|Katılma mesajlarını göster|Rol rozetlerini göster|Spoiler içerik|Emoji kısa kodlarını dönüştür|Enter ile gönder' },
   { id: 'activity', label: 'Etkinlik', group: 'Uygulama', icon: Gamepad2, kw: 'Etkinliğimi paylaş|Oynadığım oyunu göster|Dinlediğim müziği göster|Spotify|Oyunlar|Son etkinlik|Bağlı hesaplar' },
   { id: 'overlay', label: 'Oyun İçi Kaplama', group: 'Uygulama', icon: Layers, kw: 'Köşe|Görünürlük|Boyut|Sesli kanaldakiler|Yalnız konuşanları göster|Gelen mesajlar|Kaplamayı gizle' },

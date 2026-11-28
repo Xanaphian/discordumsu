@@ -191,7 +191,7 @@ function IdeasBoard({ c, ch, items }: ItemsProps) {
           </div>
           {writing && <IdeaComposer ch={ch} onDone={() => setWriting(false)} />}
           {!ideas.length && !writing ? (
-            <Empty icon={<Lightbulb size={30} />} title="Henüz öneri yok" sub="Topluluk için bir fikrin mi var? Yaz, diğerleri oylasın; en çok istenen en üstte durur.">
+            <Empty icon={<Lightbulb size={30} />} title="Henüz öneri yok" sub="Sunucu için bir fikrin mi var? Yaz, diğerleri oylasın; en çok istenen en üstte durur.">
               {write && <button className="btn primary" onClick={() => setWriting(true)}><Plus size={15} /> İlk öneriyi yaz</button>}
             </Empty>
           ) : (

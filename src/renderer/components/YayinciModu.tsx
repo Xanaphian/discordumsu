@@ -41,7 +41,7 @@ export function StreamerTab() {
       <Row title="Bildirimleri gösterme" sub="Masaüstü bildirimleri hiç çıkmaz; yayında mesaj içeriği görünmez.">
         <Toggle value={s.streamerHideNotifs} onChange={(v) => updateSettings({ streamerHideNotifs: v })} />
       </Row>
-      <Row title="Davet kodlarını gizle" sub="Davet pencerelerindeki ve topluluk ayarlarındaki kodlar kapatılır. Kopyala düğmesi çalışmaya devam eder.">
+      <Row title="Davet kodlarını gizle" sub="Davet pencerelerindeki ve sunucu ayarlarındaki kodlar kapatılır. Kopyala düğmesi çalışmaya devam eder.">
         <Toggle value={s.streamerHideInvites} onChange={(v) => updateSettings({ streamerHideInvites: v })} />
       </Row>
       <Row title="Kişisel bilgileri gizle" sub="Etiketin (ad#kod), sunucu ve ağ adreslerin, kimlik numaraların ve bağlı hesapların görünmez.">
@@ -76,7 +76,7 @@ export function DmPrivacySection() {
     sendAll({ t: 'privacy', dms });
   };
   const opts: [Settings['dmPrivacy'], string, string][] = [
-    ['all', 'Herkes', 'Ortak bir topluluğunuz olan herkes sana yeni özel mesaj yazabilir.'],
+    ['all', 'Herkes', 'Ortak bir sunucunuz olan herkes sana yeni özel mesaj yazabilir.'],
     ['friends', 'Yalnızca arkadaşlarım', 'Arkadaşın olmayanlar sana yeni mesaj gönderemez; önce arkadaşlık isteği atmaları gerekir. Eski yazışmaların silinmez.'],
   ];
   return (

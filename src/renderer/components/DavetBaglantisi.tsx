@@ -52,13 +52,13 @@ const InviteCard = memo(function InviteCard({ code, mine }: { code: string; mine
     setBusy(true);
     try {
       await joinByInvite(inviteLink(code));
-      toast('Topluluğa katıldın!', 'ok');
+      toast('Sunucuya katıldın!', 'ok');
     } catch (e) {
       toast((e as Error).message, 'err');
     }
     setBusy(false);
   };
-  const head = mine ? 'Bir topluluğa davet gönderdin' : 'Bir topluluğa davet edildin';
+  const head = mine ? 'Bir sunucuya davet gönderdin' : 'Bir sunucuya davet edildin';
   if (info === undefined && supported)
     return (
       <div className="dv-card loading">
@@ -91,11 +91,11 @@ const InviteCard = memo(function InviteCard({ code, mine }: { code: string; mine
       <div className="dv-row">
         {info ? <CommunityIcon c={info} size={50} /> : <div className="dv-ph" />}
         <div className="dv-main">
-          <div className="dv-name">{info ? info.name : 'Topluluk daveti'}</div>
+          <div className="dv-name">{info ? info.name : 'Sunucu daveti'}</div>
           {info ? <Counts info={info} /> : <div className="dv-sub">Katılmak için düğmeye bas.</div>}
         </div>
         <button className={cx('btn sm', member ? 'ghost' : 'primary')} disabled={busy} onClick={join}>
-          {busy ? <LoaderCircle size={15} className="spin" /> : member ? 'Topluluğa git' : 'Katıl'}
+          {busy ? <LoaderCircle size={15} className="spin" /> : member ? 'Sunucuya git' : 'Katıl'}
         </button>
       </div>
     </div>
@@ -129,7 +129,7 @@ export function InvitePreview({ text }: { text: string }) {
     <div className="dv-preview">
       <CommunityIcon c={info} size={56} />
       <div className="dv-main">
-        <div className="dv-head">{member ? 'Bu topluluğun zaten üyesisin' : 'Şu topluluğa davet edildin'}</div>
+        <div className="dv-head">{member ? 'Bu sunucunun zaten üyesisin' : 'Şu sunucuya davet edildin'}</div>
         <div className="dv-name">{info.name}</div>
         {info.about && <div className="dv-sub">{info.about}</div>}
         <Counts info={info} />
@@ -230,7 +230,7 @@ export function InviteShare({ cid }: { cid: string }) {
                 </button>
               </div>
             ))}
-            {!list.length && <div className="dv-empty">{q.trim() ? 'Bu adla arkadaş bulunamadı.' : 'Arkadaşlarının hepsi zaten bu toplulukta.'}</div>}
+            {!list.length && <div className="dv-empty">{q.trim() ? 'Bu adla arkadaş bulunamadı.' : 'Arkadaşlarının hepsi zaten bu sunucuda.'}</div>}
           </div>
         </div>
       )}

@@ -70,9 +70,9 @@ export function RekeySection() {
       <h3>Hesap anahtarı</h3>
       <p className="note">
         Hesabın, bu bilgisayarda saklanan gizli bir anahtarla açılır (şifre gibidir ama sen yazmazsın). Anahtarının başkasının eline geçmiş olabileceğini düşünüyorsan yenile: eski anahtar anında geçersiz olur ve
-        hesabın başka bir cihazda açıksa oradaki oturum kapanır. Adın, arkadaşların ve toplulukların aynen kalır.
+        hesabın başka bir cihazda açıksa oradaki oturum kapanır. Adın, arkadaşların ve sunucuların aynen kalır.
       </p>
-      <Row title="Anahtarı yenile" sub={ok ? 'Yeni bir anahtar üretilir; senin bir şey yapman gerekmez.' : 'Sunucuya bağlıyken kullanılabilir.'}>
+      <Row title="Anahtarı yenile" sub={ok ? 'Yeni bir anahtar üretilir; senin bir şey yapman gerekmez.' : 'Bağlıyken kullanılabilir.'}>
         <button
           className="btn ghost sm"
           disabled={!ok || busy}
@@ -143,7 +143,7 @@ export function NotifyExtras() {
   const ids = [...new Set([...Object.keys(s.notifyOverrides), ...s.mutedIds])];
   const describe = (id: string) => {
     const c = communities[id];
-    if (c) return { title: c.dm ? '@' + c.name : c.name, sub: c.dm ? 'Özel mesaj' : 'Topluluk', cid: c.id };
+    if (c) return { title: c.dm ? '@' + c.name : c.name, sub: c.dm ? 'Özel mesaj' : 'Sunucu', cid: c.id };
     for (const x of Object.values(communities)) {
       const ch = x.channels.find((y) => y.id === id);
       if (ch) return { title: '#' + ch.name, sub: x.name, cid: x.id };
@@ -156,8 +156,8 @@ export function NotifyExtras() {
       <Row title="Bildirimde mesaj içeriğini göster" sub='Kapalıyken bildirimde sadece gönderen ve kanal görünür, mesaj yerine "Yeni mesaj" yazar.'>
         <Toggle value={s.notifyPreview} onChange={(v) => updateSettings({ notifyPreview: v })} />
       </Row>
-      <h3>Topluluk ve kanal istisnaları</h3>
-      <p className="note">Bir topluluğa ya da kanala sağ tıklayıp "Bildirim ayarları" veya "Sessize al" seçersen burada listelenir.</p>
+      <h3>Sunucu ve kanal istisnaları</h3>
+      <p className="note">Bir sunucuya ya da kanala sağ tıklayıp "Bildirim ayarları" veya "Sessize al" seçersen burada listelenir.</p>
       <div className="list-card">
         {rows.map(({ id, d }) => (
           <div key={id} className="lc-row">
@@ -194,7 +194,7 @@ export function AdvancedTab() {
   return (
     <>
       <h1>Gelişmiş</h1>
-      <Row title="Geliştirici modu" sub="Kanal, topluluk ve mesaj menülerine kimlik kopyalama seçenekleri ekler. Bot ve entegrasyon kurarken işe yarar.">
+      <Row title="Geliştirici modu" sub="Kanal, sunucu ve mesaj menülerine kimlik kopyalama seçenekleri ekler. Bot ve entegrasyon kurarken işe yarar.">
         <Toggle value={s.devMode} onChange={(v) => updateSettings({ devMode: v })} />
       </Row>
       <div className="info-card">
@@ -207,7 +207,7 @@ export function AdvancedTab() {
       </div>
       <HataBildirBolumu />
       <h3>Sıfırlama</h3>
-      <p className="note">Sohbet, gizlilik ve bildirim tercihlerini varsayılana döndürür. Profilin, toplulukların, ses aygıtların ve bağlantı ayarların değişmez.</p>
+      <p className="note">Sohbet, gizlilik ve bildirim tercihlerini varsayılana döndürür. Profilin, sunucuların, ses aygıtların ve bağlantı ayarların değişmez.</p>
       <button
         className="btn ghost sm danger-text"
         onClick={() =>

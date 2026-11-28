@@ -198,9 +198,9 @@ export function MobilProfil({ uid, user, status, c, isMe, onClose, menu }: { uid
               )}
             </section>
             <section>
-              <h4>Ortak topluluklar{comms.length ? ` — ${comms.length}` : ''}</h4>
+              <h4>Ortak sunucular{comms.length ? ` — ${comms.length}` : ''}</h4>
               {!comms.length ? (
-                <p className="mp-empty">Ortak topluluğunuz yok.</p>
+                <p className="mp-empty">Ortak sunucunuz yok.</p>
               ) : (
                 <div className="mp-card">
                   {comms.map((x) => (

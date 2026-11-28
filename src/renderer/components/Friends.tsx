@@ -90,7 +90,7 @@ function FriendList({ tab }: { tab: Tab }) {
             <p>Şu an çevrimiçi arkadaşın yok.</p>
           ) : (
             <>
-              <p>Henüz arkadaşın yok. Arkadaşının etiketini (ad#kod) yazarak ya da topluluklarından birini seçerek ekleyebilirsin.</p>
+              <p>Henüz arkadaşın yok. Arkadaşının etiketini (ad#kod) yazarak ya da sunucularından birini seçerek ekleyebilirsin.</p>
               <button className="btn primary" onClick={() => setHomeTab('add')}>
                 <UserPlus size={16} /> Arkadaş ekle
               </button>
@@ -111,7 +111,7 @@ function FriendRow({ user, state }: { user: UserPublic; state: 'ok' | 'in' | 'ou
       { label: 'Profil', onClick: () => openModal({ type: 'profile', uid: user.id }) },
       { label: 'Mesaj gönder', onClick: () => openDm(user.id) },
       { sep: true },
-      { label: 'Arkadaşlıktan çıkar', danger: true, onClick: () => confirmDialog(`${user.name} arkadaşlıktan çıkarılsın mı?`, 'Ortak topluluğunuz varsa yine yazışabilirsiniz.', () => removeFriend(user.id), 'Çıkar') },
+      { label: 'Arkadaşlıktan çıkar', danger: true, onClick: () => confirmDialog(`${user.name} arkadaşlıktan çıkarılsın mı?`, 'Ortak sunucunuz varsa yine yazışabilirsiniz.', () => removeFriend(user.id), 'Çıkar') },
     ]);
   return (
     <div className="fr-row" onClick={() => state === 'ok' && openDm(user.id)} role={state === 'ok' ? 'button' : undefined}>
@@ -191,7 +191,7 @@ function AddFriend() {
       <MyTagBox />
 
       <div className="fr-card">
-        <h4>Topluluklarından ekle</h4>
+        <h4>Sunucularından ekle</h4>
         <label className="fr-search big">
           <input placeholder="İsimle ya da etiketle ara" value={q} onChange={(e) => setQ(e.target.value)} />
           <Search size={16} />
@@ -224,7 +224,7 @@ function AddFriend() {
               </div>
             );
           })}
-          {!people.length && <div className="fr-none">{q ? 'Bu adla kimse bulunamadı.' : 'Topluluklarında henüz başka kimse yok.'}</div>}
+          {!people.length && <div className="fr-none">{q ? 'Bu adla kimse bulunamadı.' : 'Sunucularında henüz başka kimse yok.'}</div>}
         </div>
       </div>
 
@@ -255,7 +255,7 @@ function TagAdd() {
       if (!t.includes('#') && (t.includes('/') || /^KVN-/i.test(t))) {
         await joinByInvite(t);
         setV('');
-        setRes({ ok: true, text: 'Bu bir topluluk davetiydi; topluluğa katıldın.' });
+        setRes({ ok: true, text: 'Bu bir sunucu davetiydi; sunucuya katıldın.' });
         return;
       }
       const r = await addFriendByTag(t);

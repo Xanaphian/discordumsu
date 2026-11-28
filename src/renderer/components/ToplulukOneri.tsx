@@ -22,7 +22,7 @@ export function CommunitiesView() {
     setErr('');
     homeRequest<{ data: ExploreItem[] }>({ t: 'explore', rid: '' })
       .then((r) => setItems(Array.isArray(r.data) ? r.data : []))
-      .catch((e) => (setItems([]), setErr(e?.message === 'Zaman aşımı' || !e?.message ? 'Sunucu yanıt vermedi.' : e.message)));
+      .catch((e) => (setItems([]), setErr(e?.message === 'Zaman aşımı' || !e?.message ? 'Naphian yanıt vermedi.' : e.message)));
   };
   useEffect(() => {
     if (homeOnline) load();
@@ -52,7 +52,7 @@ export function CommunitiesView() {
     try {
       const r = await homeRequest<{ data: string }>({ t: 'join', cid: it.id, rid: '' });
       selectCommunity(r.data);
-      toast(`${it.name} topluluğuna katıldın!`, 'ok');
+      toast(`${it.name} sunucusuna katıldın!`, 'ok');
     } catch (e) {
       toast((e as Error).message, 'err');
     }
@@ -64,16 +64,16 @@ export function CommunitiesView() {
       <div className="ah-in">
         <header className="tp-hero">
           <div className="tp-hero-t">
-            <h1>Topluluklar</h1>
-            <p>Arkadaşlarının takıldığı yerler, sana uygun topluluklar ve üye olduklarının hepsi.</p>
+            <h1>Sunucular</h1>
+            <p>Arkadaşlarının takıldığı yerler, sana uygun sunucular ve üye olduklarının hepsi.</p>
           </div>
           <label className="ex-search tp-search">
             <Search size={16} />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Topluluk, oyun ya da konu ara" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Sunucu, oyun ya da konu ara" />
           </label>
           <div className="tp-acts">
             <button className="ah-act primary" onClick={() => openModal({ type: 'createCommunity' })}>
-              <Plus size={17} /> <span>Topluluk oluştur</span>
+              <Plus size={17} /> <span>Sunucu oluştur</span>
             </button>
             <button className="ah-act" onClick={() => openModal({ type: 'join' })}>
               <LogIn size={16} /> <span>Davetle katıl</span>
@@ -85,7 +85,7 @@ export function CommunitiesView() {
         </header>
 
         {withFriends.length > 0 && (
-          <Section icon={<Users size={16} />} title="Arkadaşlarının olduğu topluluklar" count={withFriends.length}>
+          <Section icon={<Users size={16} />} title="Arkadaşlarının olduğu sunucular" count={withFriends.length}>
             <div className="ex-grid tp-grid">
               {withFriends.map((it) => (
                 <ExploreCard key={it.id} it={it} busy={busy === it.id} onJoin={() => join(it)} />
@@ -129,10 +129,10 @@ export function CommunitiesView() {
           ) : (
             <div className="tp-empty">
               <Compass size={26} />
-              <b>{err ? 'Öneriler yüklenemedi' : n ? 'Aramana uyan topluluk yok' : 'Şimdilik önerecek yeni bir topluluk yok'}</b>
+              <b>{err ? 'Öneriler yüklenemedi' : n ? 'Aramana uyan sunucu yok' : 'Şimdilik önerecek yeni bir sunucu yok'}</b>
               <span>
                 {err ||
-                  'Topluluk sahipleri Topluluk ayarları → Keşfet bölümünden topluluklarını listeleyince burada görünür. Kendi topluluğunu da listeleyebilirsin.'}
+                  'Sunucu sahipleri Sunucu ayarları → Keşfet bölümünden sunucularını listeleyince burada görünür. Kendi sunucunu da listeleyebilirsin.'}
               </span>
             </div>
           )}
@@ -143,7 +143,7 @@ export function CommunitiesView() {
           )}
         </Section>
 
-        <Section icon={<Hash size={16} />} title="Toplulukların" count={mine.length || undefined}>
+        <Section icon={<Hash size={16} />} title="Sunucuların" count={mine.length || undefined}>
           <div className="ah-comms">
             {myShown.map((c) => (
               <CommCard key={c.id} c={c} />
@@ -153,7 +153,7 @@ export function CommunitiesView() {
                 <span className="ah-add-ic">
                   <Plus size={22} />
                 </span>
-                <b>Topluluk oluştur</b>
+                <b>Sunucu oluştur</b>
                 <span>ya da bir davetle katıl</span>
               </button>
             )}

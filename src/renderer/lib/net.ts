@@ -191,7 +191,7 @@ export class HostConn {
     const rid = `r${++this.seq}`;
     (f as any).rid = rid;
     return new Promise<T>((resolve, reject) => {
-      if (!this.send(f)) return reject(new Error('Sunucuya bağlı değil'));
+      if (!this.send(f)) return reject(new Error('Bağlantı yok'));
       const timer = setTimeout(() => {
         this.reqs.delete(rid);
         reject(new Error('Zaman aşımı'));

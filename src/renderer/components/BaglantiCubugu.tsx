@@ -20,7 +20,7 @@ export function BaglantiCubugu({ cid }: { cid: string }) {
   return (
     <div className="baglanti-cubugu" role="status">
       <WifiOff size={15} />
-      <span>{error ? `Sunucuya bağlanılamadı: ${error}.` : 'Sunucuyla bağlantı koptu. Yeniden bağlanılıyor; o zamana kadar mesajlar gönderilemez.'}</span>
+      <span>{error ? `Naphian'a bağlanılamadı: ${error}.` : 'Naphian bağlantısı koptu. Yeniden bağlanılıyor; o zamana kadar mesajlar gönderilemez.'}</span>
       <button className="btn ghost sm" onClick={reconnectNow}>
         Şimdi dene
       </button>

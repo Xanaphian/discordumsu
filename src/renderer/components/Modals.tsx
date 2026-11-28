@@ -99,7 +99,7 @@ function ModalHead({ title, sub, onClose = close }: { title: string; sub?: strin
 
 function CreateCommunityModal() {
   const me = useStore((s) => s.me);
-  const [name, setName] = useState(`${me.name} topluluğu`);
+  const [name, setName] = useState(`${me.name} Sunucusu`);
   // eski Kovan sarısı (ilk renk) varsayılan gelmesin
   const [color, setColor] = useState(COLORS[1 + Math.floor(Math.random() * 5)]);
   const [icon, setIcon] = useState<string | undefined>();
@@ -128,7 +128,7 @@ function CreateCommunityModal() {
     );
   return (
     <Modal onClose={close}>
-      <ModalHead title="Topluluğunu oluştur" sub="Topluluk sunucuda durur; bilgisayarın kapalıyken de arkadaşların sohbet edebilir. Arkadaşların davet bağlantısıyla katılır." />
+      <ModalHead title="Sunucunu oluştur" sub="Sunucun Naphian merkezinde durur; bilgisayarın kapalıyken de arkadaşların sohbet edebilir. Arkadaşların davet bağlantısıyla katılır." />
       <div className="modal-body center">
         <button className="icon-upload hex" onClick={() => file.current?.click()}>
           {icon ? <CommunityIcon c={{ name, icon, color }} size={84} /> : <div className="icon-upload-empty" style={{ background: color }}><ImagePlus size={26} /><span>YÜKLE</span></div>}
@@ -140,7 +140,7 @@ function CreateCommunityModal() {
             if (r) setIcon(r.image);
           }} />
         <label className="field">
-          <span>Topluluk adı</span>
+          <span>Sunucu adı</span>
           <input autoFocus value={name} maxLength={48} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && !e.repeat && submit()} />
         </label>
         <div className="field">
@@ -186,7 +186,7 @@ function JoinModal({ code: initial }: { code?: string }) {
     try {
       await joinByInvite(code.trim());
       close();
-      toast('Topluluğa katıldın!', 'ok');
+      toast('Sunucuya katıldın!', 'ok');
     } catch (e) {
       setErr((e as Error).message);
     }
@@ -195,7 +195,7 @@ function JoinModal({ code: initial }: { code?: string }) {
   };
   return (
     <Modal onClose={close}>
-      <ModalHead title="Bir topluluğa katıl" sub="Arkadaşından aldığın davet bağlantısını yapıştır." />
+      <ModalHead title="Bir sunucuya katıl" sub="Arkadaşından aldığın davet bağlantısını yapıştır." />
       <div className="modal-body">
         <label className="field">
           <span>Davet bağlantısı</span>
@@ -241,9 +241,9 @@ function InviteModal({ cid }: { cid: string }) {
           {can(c, me, Perm.MANAGE_COMMUNITY) && (
             <button
               className="dv-link-btn dv-reset"
-              title="Bu topluluğun bütün davet bağlantıları geçersiz olur, yeni bir kalıcı bağlantı oluşur"
+              title="Bu sunucunun bütün davet bağlantıları geçersiz olur, yeni bir kalıcı bağlantı oluşur"
               onClick={() =>
-                confirmDialog('Davetler sıfırlansın mı?', 'Bu topluluğun şimdiye kadar paylaşılan bütün davet bağlantıları geçersiz olur ve yeni bir bağlantı oluşur. Mevcut üyeler etkilenmez.', () => cmd(cid, { t: 'comm.invite.reset', cid }), 'Sıfırla')
+                confirmDialog('Davetler sıfırlansın mı?', 'Bu sunucunun şimdiye kadar paylaşılan bütün davet bağlantıları geçersiz olur ve yeni bir bağlantı oluşur. Mevcut üyeler etkilenmez.', () => cmd(cid, { t: 'comm.invite.reset', cid }), 'Sıfırla')
               }
             >
               <RefreshCw size={14} /> Bütün davetleri sıfırla
@@ -286,7 +286,7 @@ function InviteModal({ cid }: { cid: string }) {
         )}
         {local && (
           <div className="hint-card">
-            Bu topluluk senin bilgisayarında çalışıyor. Ağdaki adreslerin: <b>{info?.lan.map((x) => `${x}:${info.hubPort}`).join(', ') || 'bulunamadı'}</b>
+            Bu sunucu senin bilgisayarında çalışıyor. Ağdaki adreslerin: <b>{info?.lan.map((x) => `${x}:${info.hubPort}`).join(', ') || 'bulunamadı'}</b>
             {publicAddress ? (
               <>
                 {' '}
@@ -367,7 +367,7 @@ function CreateChannelModal({ cid, categoryId, kind }: { cid: string; categoryId
               </button>
             ))}
           </div>
-          <span className="type-group">Topluluk araçları</span>
+          <span className="type-group">Sunucu araçları</span>
           <div className="type-list">
             {TOOL_TYPES_UI.map((x) => (
               <button key={x.t} className={cx('type-opt', type === x.t && 'on')} onClick={() => setType(x.t)}>
@@ -508,7 +508,7 @@ function QuickSwitcher() {
         all.push({ key: c.id, label: c.name, sub: 'Özel mesaj', kind: 'comm', cid: c.id, unread: !!ch && !!lastIds[ch] && lastIds[ch] > (read[ch] || '') });
         continue;
       }
-      all.push({ key: c.id, label: c.name, sub: 'Topluluk', kind: 'comm', cid: c.id, unread: false });
+      all.push({ key: c.id, label: c.name, sub: 'Sunucu', kind: 'comm', cid: c.id, unread: false });
       for (const ch of c.channels)
         all.push({ key: ch.id, label: ch.name, sub: c.name, kind: ch.type === 'voice' || ch.type === 'space' ? 'voice' : ch.type === 'site' ? 'site' : 'ch', cid: c.id, ch: ch.id, unread: !!lastIds[ch.id] && lastIds[ch.id] > (read[ch.id] || ''), tool: isToolChannel(ch.type) ? ch.type : undefined });
     }

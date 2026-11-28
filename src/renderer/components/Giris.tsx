@@ -454,7 +454,7 @@ export function GirisEkrani({ onYeniHesap }: { onYeniHesap: () => void }) {
                 Misafir olarak devam et
               </button>
               <p className="gr-not">
-                Misafir hesabı yalnız bu {IS_MOBILE ? 'telefonda' : 'bilgisayarda'} açılır; topluluk kuramaz, arkadaş ekleyemez ve dosya gönderemez. Sonra Ayarlar'dan e-postanı doğrulayıp kalıcı hesaba çevirebilirsin.
+                Misafir hesabı yalnız bu {IS_MOBILE ? 'telefonda' : 'bilgisayarda'} açılır; sunucu kuramaz, arkadaş ekleyemez ve dosya gönderemez. Sonra Ayarlar'dan e-postanı doğrulayıp kalıcı hesaba çevirebilirsin.
               </p>
             </>
           )}
@@ -489,7 +489,7 @@ export async function cikisYap() {
   confirmDialog(
     misafirMi ? 'Misafir hesaptan çıkılsın mı?' : 'Bu hesaba geri dönemeyebilirsin',
     (misafirMi ? 'Bu bir misafir hesap; ' : 'Bu hesabın e-postası ve şifresi yok; ') +
-      "çıkış yaparsan bir daha bu hesaba giremezsin (adın, arkadaşların ve toplulukların bu hesapla kalır). Kalıcı yapmak için önce Ayarlar → Hesabım → Giriş bilgileri'nden e-postanı doğrula.",
+      "çıkış yaparsan bir daha bu hesaba giremezsin (adın, arkadaşların ve sunucuların bu hesapla kalır). Kalıcı yapmak için önce Ayarlar → Hesabım → Giriş bilgileri'nden e-postanı doğrula.",
     cik,
     'Yine de çık',
     true,
@@ -582,7 +582,7 @@ export function GirisBilgileri() {
                 <b>{misafirMi ? 'Misafir hesap' : 'Şifre belirlenmedi'}</b>
                 <span>
                   {misafirMi
-                    ? 'Topluluk kuramaz, arkadaş ekleyemez, dosya gönderemez. E-postanı doğrulayınca kısıtlar kalkar.'
+                    ? 'Sunucu kuramaz, arkadaş ekleyemez, dosya gönderemez. E-postanı doğrulayınca kısıtlar kalkar.'
                     : 'Bu hesap şimdilik yalnız bu bilgisayarda açık.'}
                 </span>
               </>

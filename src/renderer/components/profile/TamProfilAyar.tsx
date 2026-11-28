@@ -7,7 +7,7 @@ import { cx } from '../../lib/util';
 const TAB_INFO: Record<FullTab, [string, string, React.ReactNode]> = {
   activity: ['Etkinlik', 'Şu an ne yaptığın ve son etkinliğin', <Activity size={16} key="a" />],
   friends: ['Ortak arkadaşlar', 'Profiline bakanla ortak arkadaşlarınız', <Users size={16} key="f" />],
-  comms: ['Ortak topluluklar', 'Birlikte bulunduğunuz topluluklar', <Home size={16} key="c" />],
+  comms: ['Ortak sunucular', 'Birlikte bulunduğunuz sunucular', <Home size={16} key="c" />],
   about: ['Hakkında', 'Biyografi, ilgi alanları, bağlantılar, roller', <UserRound size={16} key="b" />],
 };
 

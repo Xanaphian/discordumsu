@@ -11,7 +11,7 @@ import { memberMenu } from './Moderation';
 import { BotsTab } from './Bots';
 import { CommunityProfileEditor } from './CommunityProfile';
 import { StickersTab } from './CikartmaAyarlari';
-import { JoinGuardTab, ListingTab } from './ToplulukAraclari';
+import { JoinGuardTab, ListingTab, KesfetPaylas, seeExplore } from './ToplulukAraclari';
 import { cropImage, ICON_CROP } from './Kirpma';
 
 const ROLE_ICONS = ['⭐', '🛡️', '🔨', '👑', '🏆', '💎', '🔥', '🎮', '🎨', '🎵', '🌙', '🤖', '🌱', '⚡', '🦀', '❤️'];
@@ -157,7 +157,7 @@ function RoleEditor({ c, role, me, onSelect }: { c: Community; role: Role; me: s
             sub={
               role.perms & SELF_ROLE_FORBIDDEN
                 ? 'Bu rolde yönetim yetkisi var; kendine verilen rollerde yönetim yetkisi olamaz.'
-                : 'Üyeler topluluk menüsündeki "Rollerini seç" ile bu rolü kendi açıp kapatabilir. Oyun, bölge ya da bildirim rolleri için uygun.'
+                : 'Üyeler sunucu menüsündeki "Rollerini seç" ile bu rolü kendi açıp kapatabilir. Oyun, bölge ya da bildirim rolleri için uygun.'
             }
           >
             <Toggle value={!!role.selfAssign} disabled={!editable || !!(role.perms & SELF_ROLE_FORBIDDEN)} onChange={(v) => upd({ selfAssign: v })} />
@@ -178,7 +178,7 @@ function RoleEditor({ c, role, me, onSelect }: { c: Community; role: Role; me: s
               </button>
             )}
           </div>
-          {isEveryone && <p className="note">@herkes rolünün yetkileri topluluktaki tüm üyeler için geçerlidir. Bir şeyi herkesten almak için buradan kapat, sadece belli rollere aç.</p>}
+          {isEveryone && <p className="note">@herkes rolünün yetkileri sunucudaki tüm üyeler için geçerlidir. Bir şeyi herkesten almak için buradan kapat, sadece belli rollere aç.</p>}
           {PERM_GROUPS.map((g) => {
             const list = g.perms.filter((p) => !ql || p.label.toLocaleLowerCase('tr').includes(ql) || p.sub.toLocaleLowerCase('tr').includes(ql));
             if (!list.length) return null;
@@ -461,7 +461,7 @@ function MembersTab({ c, me }: { c: Community; me: string }) {
             <Avatar user={users[m.userId] || c.users[m.userId]} size={34} status={m.userId === me ? 'online' : presence[m.userId] || 'offline'} />
             <div className="lc-text">
               <b>
-                {displayName(c, m.userId, users)} {c.ownerId === m.userId && <span className="owner-crown" title="Topluluk sahibi">♛</span>}
+                {displayName(c, m.userId, users)} {c.ownerId === m.userId && <span className="owner-crown" title="Sunucu sahibi">♛</span>}
                 {isTimedOut(m) && (
                   <span className="timeout-badge" title={`Zaman aşımı bitişi: ${fmtTime(m.timeoutUntil!)}`}>
                     <Clock size={11} /> zaman aşımı
@@ -573,7 +573,7 @@ function BansTab({ c }: { c: Community }) {
 }
 
 const AUDIT_LABEL: Record<string, string> = {
-  'comm.update': 'topluluğu güncelledi',
+  'comm.update': 'sunucuyu güncelledi',
   'invite.reset': 'davet bağlantısını yeniledi',
   'invite.del': 'bir daveti sildi',
   'chan.create': 'kanal oluşturdu',
@@ -613,7 +613,7 @@ function AuditTab({ c }: { c: Community }) {
           <option value="role.">Rol işlemleri</option>
           <option value="chan.">Kanal işlemleri</option>
           <option value="cat.">Kategori işlemleri</option>
-          <option value="comm.">Topluluk ayarları</option>
+          <option value="comm.">Sunucu ayarları</option>
           <option value="msg.">Mesaj silme</option>
         </select>
         <select className="mini-select" value={by} onChange={(e) => setBy(e.target.value)}>
@@ -676,9 +676,9 @@ function ModerationTab({ c }: { c: Community }) {
   return (
     <>
       <h1>Moderasyon</h1>
-      <p className="note">Bu kurallar "Mesajları yönet" yetkisi olmayan herkes için topluluğun sunucusunda uygulanır. Yöneticiler ve moderatörler etkilenmez.</p>
+      <p className="note">Bu kurallar "Mesajları yönet" yetkisi olmayan herkes için Naphian merkezinde uygulanır. Yöneticiler ve moderatörler etkilenmez.</p>
       <h3>Doğrulama</h3>
-      <Row title="Yeni üye bekleme süresi" sub="Topluluğa yeni katılanlar bu süre dolmadan mesaj yazamaz. Hızlı gelip spam yapan hesaplara karşı.">
+      <Row title="Yeni üye bekleme süresi" sub="Sunucuya yeni katılanlar bu süre dolmadan mesaj yazamaz. Hızlı gelip spam yapan hesaplara karşı.">
         <select className="mini-select" value={am.newMemberWait} onChange={(e) => save({ newMemberWait: Number(e.target.value) })}>
           <option value={0}>Yok</option>
           <option value={5}>5 dakika</option>
@@ -731,7 +731,8 @@ function OverviewTab({ c }: { c: Community }) {
   const textChans = c.channels.filter((x) => !isVoiceLike(x.type));
   return (
     <>
-      <h1>Topluluk Genel Bakışı</h1>
+      <h1>Sunucu Genel Bakışı</h1>
+      <KesfetPaylas c={c} onSee={seeExplore} />
       <div className="overview">
         <button className="icon-upload hex" onClick={() => file.current?.click()}>
           <CommunityIcon c={c} size={96} />
@@ -745,7 +746,7 @@ function OverviewTab({ c }: { c: Community }) {
         }} />
         <div className="overview-form">
           <label className="field">
-            <span>Topluluk adı</span>
+            <span>Sunucu adı</span>
             <input value={name} maxLength={48} onChange={(e) => setName(e.target.value)} onBlur={() => name.trim() && name !== c.name && cmd(cid, { t: 'comm.update', cid, name })} />
           </label>
           {c.icon && (
@@ -769,7 +770,7 @@ function OverviewTab({ c }: { c: Community }) {
         </div>
       </div>
       <h3>Sistem mesajları</h3>
-      <Row title="Katılma mesajları" sub="Biri topluluğa katılınca bir karşılama satırı gönderilir.">
+      <Row title="Katılma mesajları" sub="Biri sunucuya katılınca bir karşılama satırı gönderilir.">
         <Toggle value={c.joinMessages !== false} onChange={(v) => cmd(cid, { t: 'comm.update', cid, joinMessages: v })} />
       </Row>
       <Row title="Sistem mesajı kanalı" sub="Katılma mesajlarının gönderileceği kanal.">
@@ -857,7 +858,7 @@ export function CommunitySettings({ cid, tab: initial }: { cid: string; tab?: st
     { id: 'invites', label: 'Davetler', group: 'Kullanıcı Yönetimi' },
     ...(manage ? [{ id: 'listing', label: 'Keşfet', group: 'Kullanıcı Yönetimi' }] : []),
     ...(manage ? [{ id: 'bots', label: 'Botlar ve Yapay Zekâ', group: 'Entegrasyonlar' }] : []),
-    ...(c.ownerId === me ? [{ id: 'delete', label: 'Topluluğu sil', danger: true }] : []),
+    ...(c.ownerId === me ? [{ id: 'delete', label: 'Sunucuyu sil', danger: true }] : []),
   ];
   const cur = nav.some((n) => n.id === tab) ? tab : nav[0].id;
   return (
@@ -876,10 +877,10 @@ export function CommunitySettings({ cid, tab: initial }: { cid: string; tab?: st
       {cur === 'bots' && <BotsTab cid={cid} />}
       {cur === 'delete' && (
         <>
-          <h1>Topluluğu sil</h1>
-          <p className="note">"{c.name}" topluluğu, tüm kanalları ve mesajlarıyla birlikte kalıcı olarak silinir. Üyeler de topluluğa erişimini kaybeder.</p>
+          <h1>Sunucuyu sil</h1>
+          <p className="note">"{c.name}" sunucusu, tüm kanalları ve mesajlarıyla birlikte kalıcı olarak silinir. Üyeler de sunucuya erişimini kaybeder.</p>
           <button className="btn danger" onClick={() => confirmDialog(`"${c.name}" silinsin mi?`, 'Bu işlem geri alınamaz.', () => (close(), deleteCommunity(cid)), 'Kalıcı olarak sil')}>
-            Topluluğu sil
+            Sunucuyu sil
           </button>
         </>
       )}

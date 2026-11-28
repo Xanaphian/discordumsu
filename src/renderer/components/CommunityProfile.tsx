@@ -15,13 +15,13 @@ import { INVITE_BG_MAX, INVITE_BG_RE, inviteBgKind } from '../../shared/davetBag
 import { cropImage, recropImage, CropPreview, type CropOpts } from './Kirpma';
 
 const commBannerOpts = (h?: number): CropOpts => ({
-  title: 'Topluluk afişi',
+  title: 'Sunucu afişi',
   aspect: 560 / (h || BANNER_H.def),
   outW: 960,
   max: BANNER_MAX,
   keepGif: true,
   wide: 11,
-  hint: 'Topluluk profilinde, oda listesinin üstünde ve ana sayfada bu kısım görünür.',
+  hint: 'Sunucu profilinde, oda listesinin üstünde ve ana sayfada bu kısım görünür.',
 });
 
 const close = () => openModal(null);
@@ -132,7 +132,7 @@ export function CommunityProfileCard({
             <LinkList profile={{ links: p.links }} />
           </section>
         )}
-        {empty && <p className="cp-empty">{manage ? 'Profil henüz boş. Afiş, tanıtım ve kurallar ekleyerek üyelerine topluluğu anlat.' : 'Bu topluluk henüz profilini doldurmadı.'}</p>}
+        {empty && <p className="cp-empty">{manage ? 'Profil henüz boş. Afiş, tanıtım ve kurallar ekleyerek üyelerine sunucuyu anlat.' : 'Bu sunucu henüz profilini doldurmadı.'}</p>}
         {owner && (
           <section className="cp-sec cp-owner-sec">
             <h4>
@@ -273,7 +273,7 @@ export function CommunityProfileEditor({ c }: { c: Community }) {
             <Seg
               value={d.banner ? banner.kind : ('none' as any)}
               options={[
-                ['none' as any, 'Topluluk rengi'],
+                ['none' as any, 'Sunucu rengi'],
                 ['solid', 'Düz renk'],
                 ['gradient', 'Degrade'],
                 ['image', 'Resim'],
@@ -378,14 +378,14 @@ export function CommunityProfileEditor({ c }: { c: Community }) {
             </div>
             <small className="counter pe-ib-note">mp4 / webm video, GIF, resim · en çok yaklaşık 4 MB</small>
           </Section>
-          <Section title="Tanıtım" sub="Adın altındaki tek satır ve topluluğun ne olduğunu anlatan açıklama.">
+          <Section title="Tanıtım" sub="Adın altındaki tek satır ve sunucunun ne olduğunu anlatan açıklama.">
             <label className="field">
               <span>Kısa tanıtım</span>
               <input value={d.tagline} maxLength={COMM_TAGLINE_MAX} placeholder="Örn. Akşamları dereceli, hafta sonu turnuva" onChange={(e) => setD({ ...d, tagline: e.target.value })} />
             </label>
             <label className="field">
               <span>Hakkında</span>
-              <textarea rows={4} maxLength={300} value={d.description} placeholder="Topluluğunu birkaç cümleyle anlat" onChange={(e) => setD({ ...d, description: e.target.value })} />
+              <textarea rows={4} maxLength={300} value={d.description} placeholder="Sunucunu birkaç cümleyle anlat" onChange={(e) => setD({ ...d, description: e.target.value })} />
               <small className="counter">{300 - d.description.length}</small>
             </label>
             <div className="field">

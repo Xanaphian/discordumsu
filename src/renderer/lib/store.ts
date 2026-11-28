@@ -792,14 +792,14 @@ function sharedHost(uid: ID): string | null {
 
 /** Eski sürüm kovanlar yeni çerçevelere hiç cevap vermez: zaman aşımını anlaşılır bir mesaja çevir */
 const oldHubMsg = (e: any) =>
-  e?.message === 'Zaman aşımı' ? "Ortak topluluğunuzu barındıran kişinin Naphian'ı eski sürümde. Özel mesaj ve arkadaşlık için onun da 1.10'a güncellemesi gerekiyor." : '';
+  e?.message === 'Zaman aşımı' ? "Ortak sunucunuzu barındıran kişinin Naphian'ı eski sürümde. Özel mesaj ve arkadaşlık için onun da 1.10'a güncellemesi gerekiyor." : '';
 
 export async function addFriend(uid: ID) {
   const f = S().friends[uid];
   if (f?.state === 'in') return acceptFriend(uid);
   if (f) return;
   const host = sharedHost(uid);
-  if (!host) return toast('Bu kişiyle şu an açık ortak bir topluluğun yok. Arkadaş ekle sekmesinde onun etiketini (ad#kod) yazabilirsin.', 'err');
+  if (!host) return toast('Bu kişiyle şu an açık ortak bir sunucun yok. Arkadaş ekle sekmesinde onun etiketini (ad#kod) yazabilirsin.', 'err');
   try {
     await conns.get(host)!.request({ t: 'friend.req', to: uid });
     toast(`${S().users[uid]?.name || 'Kişi'} adlı kişiye arkadaşlık isteği gönderildi.`, 'ok');
@@ -829,7 +829,7 @@ export async function setMyTagCode(raw: string): Promise<string> {
   await waitOnline(home);
   if (tagsSupported() === false) throw new Error('Sunucu henüz etiketleri desteklemiyor.');
   const r = await conn.request<{ data: string }>({ t: 'tag.set', code, rid: '' }, 8000).catch((e) => {
-    throw new Error(e?.message === 'Zaman aşımı' ? 'Sunucu yanıt vermedi. Biraz sonra yeniden dene.' : e?.message || 'Kod değiştirilemedi.');
+    throw new Error(e?.message === 'Zaman aşımı' ? 'Naphian yanıt vermedi. Biraz sonra yeniden dene.' : e?.message || 'Kod değiştirilemedi.');
   });
   set((s) => ({ me: { ...s.me, tag: r.data } }));
   return r.data;
@@ -850,9 +850,9 @@ export async function addFriendByTag(raw: string): Promise<{ uid: ID; name: stri
   const conn = conns.get(home);
   if (!conn) throw new Error('Sunucuya bağlanılmadı.');
   await waitOnline(home);
-  if (tagsSupported() === false) throw new Error('Sunucu henüz etiketle arkadaş eklemeyi desteklemiyor. Sunucu güncellenince bu kutu çalışacak; şimdilik ortak topluluğundaki birini aşağıdan ekleyebilirsin.');
+  if (tagsSupported() === false) throw new Error('Sunucu henüz etiketle arkadaş eklemeyi desteklemiyor. Sunucu güncellenince bu kutu çalışacak; şimdilik ortak sunucundaki birini aşağıdan ekleyebilirsin.');
   const r = await conn.request<{ data: { uid: ID; state: 'ok' | 'out' } }>({ t: 'friend.tag', tag: `${p.name}#${p.code}`, rid: '' }, 8000).catch((e) => {
-    throw new Error(e?.message === 'Zaman aşımı' ? 'Sunucu yanıt vermedi. Biraz sonra yeniden dene.' : e?.message || 'İstek gönderilemedi.');
+    throw new Error(e?.message === 'Zaman aşımı' ? 'Naphian yanıt vermedi. Biraz sonra yeniden dene.' : e?.message || 'İstek gönderilemedi.');
   });
   const u = S().users[r.data.uid] || S().friends[r.data.uid]?.user;
   return { ...r.data, name: u?.name || p.name };
@@ -904,7 +904,7 @@ export async function openDm(uid: ID) {
   // önce arkadaşlığın tutulduğu kovan, yoksa ortak topluluğun kovanı
   const fr = st.friends[uid];
   const host = fr?.state === 'ok' && st.conns[fr.host]?.status === 'online' ? fr.host : sharedHost(uid);
-  if (!host) return toast('Bu kişiyle şu an açık ortak bir topluluğun yok ya da arkadaşlığınızın tutulduğu sunucu kapalı, mesaj gönderilemiyor.', 'err');
+  if (!host) return toast('Bu kişiyle şu an açık ortak bir sunucun yok ya da arkadaşlığınızın tutulduğu sunucu kapalı, mesaj gönderilemiyor.', 'err');
   try {
     const r = await conns.get(host)!.request<{ data: DmInfo }>({ t: 'dm.open', to: uid, rid: '' });
     if (r?.data) upsertDm(host, r.data);
@@ -1089,7 +1089,7 @@ function onFrame(host: string, f: ServerFrame) {
       // (eski sürümde yerel lobisi kurulmuş kişilere ikinci bir lobi açılmaz; onlar taşıyabilir)
       if (conn?.home && f.communities.length === 0 && !localStorage.getItem('kovan.seeded')) {
         localStorage.setItem('kovan.seeded', '1');
-        conns.get(host)?.request({ t: 'comm.create', name: `${S().me.name || 'Benim'} Topluluğu`, color: '#c8aa6e', template: 'lobby' }).then((r: any) => {
+        conns.get(host)?.request({ t: 'comm.create', name: `${S().me.name || 'Benim'} Sunucusu`, color: '#c8aa6e', template: 'lobby' }).then((r: any) => {
           if (r?.data) selectCommunity(r.data);
         });
       }
@@ -1142,7 +1142,7 @@ function onFrame(host: string, f: ServerFrame) {
     case 'comm.del': {
       const c = S().communities[f.cid];
       removeCommunity(f.cid);
-      if (c) toast(`"${c.name}" topluluğundan ayrıldın.`, 'info');
+      if (c) toast(`"${c.name}" sunucusundan ayrıldın.`, 'info');
       return;
     }
     case 'msg': {
@@ -1620,7 +1620,7 @@ export function discardMessage(m: CMessage) {
 // Bağlantı yokken sessizce kaybolmasın: gönderilemediyse uyarı çıkar, false döner
 function sendOrWarn(ch: ID, f: ClientFrame): boolean {
   if (connFor(ch)?.send(f)) return true;
-  toast('Sunucuya bağlı değil, işlem yapılamadı. Bağlantı gelince yeniden dene.', 'err');
+  toast('Bağlantı yok, işlem yapılamadı. Bağlantı gelince yeniden dene.', 'err');
   return false;
 }
 export const editMessage = (ch: ID, id: ID, content: string) => sendOrWarn(ch, { t: 'edit', ch, id, content });
@@ -1631,7 +1631,7 @@ export function toggleReaction(m: Message, e: string) {
   const me = S().me.id;
   const on = !m.reactions?.[e]?.includes(me);
   // bağlantı yokken tepki ekranda kalıp sunucuya hiç gitmiyordu
-  if (connFor(m.channelId)?.status !== 'online') return toast('Sunucuya bağlı değil, tepki eklenemedi.', 'err');
+  if (connFor(m.channelId)?.status !== 'online') return toast('Bağlantı yok, tepki eklenemedi.', 'err');
   // iyimser güncelleme
   set((s) => {
     const ch = s.chans[m.channelId];
@@ -1683,7 +1683,7 @@ export function sendTyping(ch: ID) {
 export function cmd(cidOrCh: ID, f: ClientFrame): boolean {
   const c = connFor(cidOrCh);
   if (c?.send(f)) return true;
-  toast('Sunucuya bağlı değil.', 'err');
+  toast('Bağlantı yok.', 'err');
   return false;
 }
 
@@ -1812,7 +1812,7 @@ export function inviteHostOptions(cid: ID): InviteHostOption[] {
 
 export function hostOptions(host: string): InviteHostOption[] {
   const s = S();
-  if (host !== localHost()) return [{ host, label: 'Topluluğun sunucusu' }];
+  if (host !== localHost()) return [{ host, label: 'Sunucunun adresi' }];
   const port = s.info?.hubPort || 47820;
   const out: InviteHostOption[] = [];
   const pub = s.settings.publicAddress.trim();
@@ -1875,7 +1875,7 @@ async function joinShort(tokenHost: string | null, code: string, prefix?: string
     saveHosts();
     await waitOnline(h);
     const r = await conn.request<{ data: ID }>({ t: 'join', code }).catch((e) => {
-      if (h === homeHost() && !prefix?.includes('.')) throw new Error(e?.message === 'Zaman aşımı' ? 'Sunucu yanıt vermedi.' : 'Bu davet geçersiz ya da süresi dolmuş.');
+      if (h === homeHost() && !prefix?.includes('.')) throw new Error(e?.message === 'Zaman aşımı' ? 'Naphian yanıt vermedi.' : 'Bu davet geçersiz ya da süresi dolmuş.');
       throw e;
     });
     selectCommunity(r.data);
@@ -1925,7 +1925,7 @@ async function rekeyHost(host: string): Promise<boolean> {
 /** v1.68 merkezi sunucuya istek (giriş bilgileri, QR onayı). Sunucu 'err' dönerse hata metniyle reddedilir. */
 export async function homeData<T = unknown>(f: Record<string, unknown>, timeout = 15000): Promise<T> {
   const conn = conns.get(homeHost());
-  if (!conn || conn.status !== 'online') throw new Error('Sunucuya bağlı değilsin.');
+  if (!conn || conn.status !== 'online') throw new Error('Bağlantın yok.');
   const r = await conn.request<{ data?: T }>({ ...f, rid: '' } as unknown as ClientFrame, timeout);
   return r.data as T;
 }
