@@ -553,3 +553,11 @@
 @media (max-width: 900px) {
   .sd-liste-side { width: 230px; }
 }
+
+/* Yayın yokken sol alan (v1.77): ortada yalnız konuşan kişi */
+.lb { flex: 1; min-height: 0; position: relative; display: flex; }
+.lb-mid { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.lb-mid h3 { font-size: 22px; font-weight: 700; color: var(--text); margin: 4px 0 0; }
+.lb-mid p { font-size: 14px; color: var(--text-3); margin: 0; display: inline-flex; align-items: center; gap: 8px; }
+.lb-mid.quiet { opacity: 0.6; }
+.lb-gold { color: var(--orn) !important; font-weight: 600; }
