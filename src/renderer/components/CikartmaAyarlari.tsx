@@ -92,7 +92,7 @@ export function StickersTab({ c }: { c: Community }) {
     <>
       <h1>Çıkartmalar</h1>
       <p className="note">
-        Topluluğuna özel çıkartmalar yükle; üyeler yazı kutusundaki emoji düğmesinden <b>Çıkartmalar</b> sekmesini açıp gönderebilir. PNG, GIF (hareketli), WebP ya da JPG; en fazla {STICKER_BYTES_MAX / 1024} KB.
+        Sunucuna özel çıkartmalar yükle; üyeler yazı kutusundaki emoji düğmesinden <b>Çıkartmalar</b> sekmesini açıp gönderebilir. PNG, GIF (hareketli), WebP ya da JPG; en fazla {STICKER_BYTES_MAX / 1024} KB.
         Büyük resimler otomatik küçültülür. En fazla {STICKER_MAX} çıkartma.
       </p>
 

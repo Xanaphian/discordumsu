@@ -522,7 +522,7 @@ const MessageItem = memo(function MessageItem({ m, prev, c, md, me, canManage, i
                 {m.authorId === 'kovan-asistan' && <span className="tag-bot">ASİSTAN</span>}
                 {author?.bot && <span className="tag-bot">BOT</span>}
                 {c.ownerId === m.authorId && m.authorId !== 'kovan-asistan' && (
-                  <Tooltip text="Topluluk sahibi" side="top">
+                  <Tooltip text="Sunucu sahibi" side="top">
                     <span className="owner-crown">♛</span>
                   </Tooltip>
                 )}

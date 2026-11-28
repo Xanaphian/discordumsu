@@ -55,21 +55,21 @@ const RailItem = memo(function RailItem({
       { label: 'Okundu olarak işaretle', onClick: () => markCommunityRead(c.id), disabled: !unread },
       { sep: true },
       ...(c.inviteKey ? [{ label: 'Davet et', onClick: () => openModal({ type: 'invite', cid: c.id }) }] : []),
-      { label: 'Topluluk ayarları', onClick: () => openModal({ type: 'commSettings', cid: c.id }) },
+      { label: 'Sunucu ayarları', onClick: () => openModal({ type: 'commSettings', cid: c.id }) },
       ...(can(c, me, Perm.MANAGE_ROLES) ? [{ label: 'Roller', onClick: () => openModal({ type: 'commSettings', cid: c.id, tab: 'roles' }) }] : []),
       { label: 'Bildirim ayarları', onClick: () => openModal({ type: 'notify', cid: c.id }) },
-      { label: useStore.getState().settings.mutedIds.includes(c.id) ? 'Topluluğun sesini aç' : 'Topluluğu sessize al', onClick: () => toggleMuted(c.id) },
+      { label: useStore.getState().settings.mutedIds.includes(c.id) ? 'Sunucunun sesini aç' : 'Sunucuyu sessize al', onClick: () => toggleMuted(c.id) },
       { sep: true },
       c.ownerId === me
         ? {
-            label: 'Topluluğu sil',
+            label: 'Sunucuyu sil',
             danger: true,
-            onClick: () => confirmDialog(`"${c.name}" silinsin mi?`, 'Tüm kanallar ve mesajlar kalıcı olarak silinir. Bu işlem geri alınamaz.', () => deleteCommunity(c.id), 'Topluluğu sil'),
+            onClick: () => confirmDialog(`"${c.name}" silinsin mi?`, 'Tüm kanallar ve mesajlar kalıcı olarak silinir. Bu işlem geri alınamaz.', () => deleteCommunity(c.id), 'Sunucuyu sil'),
           }
         : {
-            label: 'Topluluktan ayrıl',
+            label: 'Sunucudan ayrıl',
             danger: true,
-            onClick: () => confirmDialog(`"${c.name}" topluluğundan ayrıl?`, 'Tekrar katılmak için yeni bir davet gerekir.', () => leaveCommunity(c.id), 'Ayrıl'),
+            onClick: () => confirmDialog(`"${c.name}" sunucusundan ayrıl?`, 'Tekrar katılmak için yeni bir davet gerekir.', () => leaveCommunity(c.id), 'Ayrıl'),
           },
       { sep: true },
       { label: 'Kimliği kopyala', hint: c.id.slice(-6), onClick: () => copyText(c.id) },
@@ -209,8 +209,8 @@ export function ServerRail() {
           />
         ))}
       </div>
-      <Tooltip text="Topluluk oluştur" side="right">
-        <button className="pt-btn pt-act" onClick={() => openModal({ type: 'createCommunity' })} aria-label="Topluluk oluştur">
+      <Tooltip text="Sunucu oluştur" side="right">
+        <button className="pt-btn pt-act" onClick={() => openModal({ type: 'createCommunity' })} aria-label="Sunucu oluştur">
           <span className="pt-hex">
             <Plus size={16} />
           </span>
@@ -223,8 +223,8 @@ export function ServerRail() {
           </span>
         </button>
       </Tooltip>
-      <Tooltip text="Toplulukları keşfet" side="right">
-        <button className={cx('pt-btn pt-act', current === 'explore' && 'on')} onClick={() => selectCommunity('explore')} aria-label="Toplulukları keşfet">
+      <Tooltip text="Sunucuları keşfet" side="right">
+        <button className={cx('pt-btn pt-act', current === 'explore' && 'on')} onClick={() => selectCommunity('explore')} aria-label="Sunucuları keşfet">
           <span className="pt-hex">
             <Compass size={16} />
           </span>

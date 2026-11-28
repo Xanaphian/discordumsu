@@ -231,7 +231,7 @@ export function ChannelSettings({ cid, chId, tab: initial }: { cid: string; chId
         <>
           <h1>Kanal izinleri</h1>
           <p className="note">
-            Rollerin topluluk genelindeki yetkilerini bu kanal için değiştir. <b>✓</b> izin verir, <b>✕</b> reddeder, <b>/</b> rolün kendi ayarını kullanır.
+            Rollerin sunucu genelindeki yetkilerini bu kanal için değiştir. <b>✓</b> izin verir, <b>✕</b> reddeder, <b>/</b> rolün kendi ayarını kullanır.
             {ch.categoryId && ' Kategori izinleri önce uygulanır, buradaki ayarlar onların üstüne yazar.'}
           </p>
           <OverwriteEditor c={c} list={ow} onChange={setOw} scope={ch.type} canEdit={canPerms} />

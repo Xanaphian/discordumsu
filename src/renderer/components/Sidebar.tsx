@@ -340,9 +340,9 @@ export function ChannelSidebar({ c }: { c: Community }) {
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
     openMenu({ clientX: r.left + 8, clientY: r.bottom + 4 }, [
       { label: 'Sunucu profili', icon: 'profile', onClick: () => openModal({ type: 'commProfile', cid: c.id }) },
-      { label: 'Topluluk istatistikleri', icon: 'stats', onClick: () => openModal({ type: 'stats', cid: c.id }) },
+      { label: 'Sunucu istatistikleri', icon: 'stats', onClick: () => openModal({ type: 'stats', cid: c.id }) },
       ...(c.inviteKey ? [{ label: 'Davet et', icon: 'invite', onClick: () => openModal({ type: 'invite', cid: c.id }) }] : []),
-      { label: 'Topluluk ayarları', icon: 'settings', onClick: () => openModal({ type: 'commSettings', cid: c.id }) },
+      { label: 'Sunucu ayarları', icon: 'settings', onClick: () => openModal({ type: 'commSettings', cid: c.id }) },
       ...(can(c, me, Perm.MANAGE_ROLES) ? [{ label: 'Roller', icon: 'roles', onClick: () => openModal({ type: 'commSettings', cid: c.id, tab: 'roles' }) }] : []),
       { label: 'Üyeler', onClick: () => openModal({ type: 'commSettings', cid: c.id, tab: 'members' }) },
       ...(can(c, me, Perm.VIEW_AUDIT_LOG) ? [{ label: 'Denetim kaydı', onClick: () => openModal({ type: 'commSettings', cid: c.id, tab: 'audit' }) }] : []),
@@ -355,17 +355,17 @@ export function ChannelSidebar({ c }: { c: Community }) {
         : []),
       { sep: true },
       { label: 'Bildirim ayarları', onClick: () => openModal({ type: 'notify', cid: c.id }) },
-      { label: commMuted ? 'Topluluğun sesini aç' : 'Topluluğu sessize al', onClick: () => toggleMuted(c.id) },
+      { label: commMuted ? 'Sunucunun sesini aç' : 'Sunucuyu sessize al', onClick: () => toggleMuted(c.id) },
       ...(can(c, me, Perm.CHANGE_NICKNAME) || can(c, me, Perm.MANAGE_NICKNAMES)
         ? [{ label: 'Takma adını değiştir', onClick: () => openModal({ type: 'moderate', cid: c.id, uid: me, action: 'nick' }) }]
         : []),
       ...(c.roles.some((r) => r.selfAssign) ? [{ label: 'Rollerini seç', icon: 'roles', onClick: () => openModal({ type: 'selfRoles', cid: c.id }) }] : []),
       { label: 'Tümünü okundu işaretle', icon: 'check', onClick: () => markCommunityRead(c.id) },
-      ...(devMode ? [{ label: 'Topluluk kimliğini kopyala', onClick: () => copyText(c.id) }] : []),
+      ...(devMode ? [{ label: 'Sunucu kimliğini kopyala', onClick: () => copyText(c.id) }] : []),
       { sep: true },
       c.ownerId === me
-        ? { label: 'Topluluğu sil', danger: true, onClick: () => confirmDialog(`"${c.name}" silinsin mi?`, 'Tüm kanallar ve mesajlar kalıcı olarak silinir.', () => deleteCommunity(c.id), 'Sil') }
-        : { label: 'Topluluktan ayrıl', danger: true, onClick: () => confirmDialog(`"${c.name}" topluluğundan ayrıl?`, 'Tekrar katılmak için davet gerekir.', () => leaveCommunity(c.id), 'Ayrıl') },
+        ? { label: 'Sunucuyu sil', danger: true, onClick: () => confirmDialog(`"${c.name}" silinsin mi?`, 'Tüm kanallar ve mesajlar kalıcı olarak silinir.', () => deleteCommunity(c.id), 'Sil') }
+        : { label: 'Sunucudan ayrıl', danger: true, onClick: () => confirmDialog(`"${c.name}" sunucusundan ayrıl?`, 'Tekrar katılmak için davet gerekir.', () => leaveCommunity(c.id), 'Ayrıl') },
     ]);
   };
 
@@ -777,7 +777,7 @@ function HomeSidebar() {
           </button>
           <button className={cx('ch-row', onHome && homeTab === 'communities' && 'active')} onClick={() => setHomeTab('communities')}>
             <span className="ch-icon"><LayoutGrid size={18} /></span>
-            <span className="ch-name">Topluluklar</span>
+            <span className="ch-name">Sunucular</span>
           </button>
           <button className={cx('ch-row', onHome && homeTab === 'news' && 'active')} onClick={() => setHomeTab('news')}>
             <span className="ch-icon"><Sparkles size={18} /></span>
@@ -803,14 +803,14 @@ function HomeSidebar() {
         {home && (
           <div className="conn-row">
             <span className={cx('dot', home.status)} />
-            <span className="conn-name">Sunucu</span>
+            <span className="conn-name">Naphian</span>
             <span className="conn-meta">{home.status === 'online' ? 'bağlı' : home.status === 'connecting' ? 'bağlanıyor' : 'çevrimdışı'}</span>
           </div>
         )}
         {remote.map((x) => (
           <div key={x.host} className="conn-row">
             <span className={cx('dot', x.status)} />
-            <span className="conn-name">{x.hubName ? `${x.hubName} sunucusu` : x.host}</span>
+            <span className="conn-name">{x.hubName || x.host}</span>
             <span className="conn-meta">{x.status === 'online' ? 'bağlı' : x.status === 'connecting' ? 'bağlanıyor' : 'çevrimdışı'}</span>
           </div>
         ))}

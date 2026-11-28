@@ -196,7 +196,7 @@ export function StickerPanel({ cid, onSend, onClose, inputRef }: { cid?: string;
                   ? 'Henüz favori çıkartma yok. Bir çıkartmanın köşesindeki yıldıza bas.'
                   : cat === 'recent'
                     ? 'Henüz çıkartma kullanmadın.'
-                    : `Bu toplulukta henüz çıkartma yok.${manage ? ' Kendi çıkartmanı yükleyebilirsin.' : ' Topluluğu yönetenler ekleyebilir.'}`}
+                    : `Bu sunucuda henüz çıkartma yok.${manage ? ' Kendi çıkartmanı yükleyebilirsin.' : ' Sunucuyu yönetenler ekleyebilir.'}`}
               </div>
             )}
           </>

@@ -31,7 +31,7 @@ export function SelfRolesModal({ cid }: { cid: string }) {
     <Modal onClose={close} className="selfroles-modal">
       <div className="modal-head">
         <h2>Rollerini seç</h2>
-        <p>{c.name} topluluğunda kendine uygun rolleri aç. İstediğin zaman bırakabilirsin.</p>
+        <p>{c.name} sunucusunda kendine uygun rolleri aç. İstediğin zaman bırakabilirsin.</p>
         <button className="modal-x icon-btn" onClick={close} aria-label="Kapat">
           <X size={20} />
         </button>
@@ -49,7 +49,7 @@ export function SelfRolesModal({ cid }: { cid: string }) {
               </button>
             );
           })}
-          {!roles.length && <div className="empty-note">Bu toplulukta kendine verebileceğin bir rol yok.</div>}
+          {!roles.length && <div className="empty-note">Bu sunucuda kendine verebileceğin bir rol yok.</div>}
         </div>
       </div>
     </Modal>

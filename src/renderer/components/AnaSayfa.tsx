@@ -50,7 +50,7 @@ function ago(ts: number) {
 
 const TIPS = [
   { t: `${modKey}+K`, d: 'Hızlı geçiş: yazmaya başla, her kanala ve kişiye iki tuşla git.' },
-  { t: 'Davet bağlantısı', d: "Topluluk adına tıkla, Davet et'i seç ve bağlantıyı arkadaşına gönder." },
+  { t: 'Davet bağlantısı', d: "Sunucu adına tıkla, Davet et'i seç ve bağlantıyı arkadaşına gönder." },
   { t: 'Tek tuşla güncelleme', d: 'Yeni sürüm çıkınca üst çubukta Güncelle düğmesi belirir.' },
   { t: 'Sağ tık', d: 'Bir kişiye sağ tıklayıp tam profilini, ortak arkadaşlarınızı ve notunu görebilirsin.' },
   { t: 'Takım kur', d: 'Oyun açıkken yazma kutusundaki + menüsünden takım ilanı ver, arkadaşların tek tıkla katılsın.' },
@@ -206,7 +206,7 @@ export function HomeStart() {
       ? 'Henüz arkadaşın yok. Birini ekleyince ne oynadığını, ne dinlediğini burada görürsün.'
       : list.length
         ? 'Şimdilik sessiz. Her şeyi okudun, kimse seste değil.'
-      : "Naphian'a hoş geldin. Bir topluluk kur ya da bir davetle katıl, arkadaşların burada belirsin.";
+      : "Naphian'a hoş geldin. Bir sunucu kur ya da bir davetle katıl, arkadaşların burada belirsin.";
 
   const firstRun = !list.length || !friends.length;
   const now = new Date();
@@ -570,7 +570,7 @@ function FriendLine({ u, status }: { u: UserPublic; status: State['presence'][st
       ...(song ? [{ sep: true } as const, { label: 'Beraber dinle', onClick: () => startAlong(u.id) }, { label: "Şarkıyı Spotify'da aç", onClick: () => openInSpotify(song) }] : []),
       { sep: true },
       { label: blocked ? 'Engeli kaldır' : 'Engelle', danger: !blocked, onClick: () => toggleBlock(u.id, u.name) },
-      { label: 'Arkadaşlıktan çıkar', danger: true, onClick: () => confirmDialog(`${u.name} arkadaşlıktan çıkarılsın mı?`, 'Ortak topluluğunuz varsa yine yazışabilirsiniz.', () => removeFriend(u.id), 'Çıkar') },
+      { label: 'Arkadaşlıktan çıkar', danger: true, onClick: () => confirmDialog(`${u.name} arkadaşlıktan çıkarılsın mı?`, 'Ortak sunucunuz varsa yine yazışabilirsiniz.', () => removeFriend(u.id), 'Çıkar') },
     ]);
   };
   return (
@@ -616,7 +616,7 @@ function GettingStarted({ hasComm, hasFriend }: { hasComm: boolean; hasFriend: b
   const steps = [
     { done: !!me.avatar, icon: <ImageIcon size={18} />, t: 'Profil resmi ekle', d: 'Arkadaşların seni hemen tanısın.', go: () => openModal({ type: 'settings', tab: 'profile' }) },
     { done: !!(me.extra?.banner || me.bio), icon: <Sparkles size={18} />, t: 'Profilini süsle', d: 'Afiş, renkler ve hakkında yazısı.', go: () => openModal({ type: 'settings', tab: 'profile' }) },
-    { done: hasComm, icon: <Plus size={18} />, t: 'Bir topluluğa gir', d: 'Kendin kur, davetle katıl ya da Keşfet.', go: () => openModal({ type: 'createCommunity' }) },
+    { done: hasComm, icon: <Plus size={18} />, t: 'Bir sunucuya gir', d: 'Kendin kur, davetle katıl ya da Keşfet.', go: () => openModal({ type: 'createCommunity' }) },
     { done: hasFriend, icon: <UserPlus size={18} />, t: 'Bir arkadaş ekle', d: 'Etiketini (ad#kod) paylaş, özelden yazışın.', go: () => setHomeTab('add') },
   ];
   const n = steps.filter((s) => s.done).length;
@@ -690,7 +690,7 @@ function ExploreSuggest({ big }: { big?: boolean }) {
       const r = await homeRequest<{ data: string }>({ t: 'join', cid: it.id, rid: '' });
       exploreCache = null;
       selectCommunity(r.data);
-      toast(`${it.name} topluluğuna katıldın!`, 'ok');
+      toast(`${it.name} sunucusuna katıldın!`, 'ok');
     } catch (e) {
       toast((e as Error).message, 'err');
     }
@@ -700,7 +700,7 @@ function ExploreSuggest({ big }: { big?: boolean }) {
     <section className={cx(big ? 'ah-sec' : 'ah-panel', 'ah-ex', big && 'big')}>
       <h3 className="ah-h">
         <Compass size={16} />
-        <span>{big ? 'Katılabileceğin topluluklar' : 'Keşfet'}</span>
+        <span>{big ? 'Katılabileceğin sunucular' : 'Keşfet'}</span>
         <span className="ah-h-fill" />
         <button className="ah-link" onClick={() => selectCommunity('explore')}>
           Tümü <ChevronRight size={14} />

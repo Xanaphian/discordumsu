@@ -58,7 +58,7 @@ export function BotsTab({ cid }: { cid: string }) {
       setFreshToken((x) => ({ ...x, [r.data.id]: r.data.token }));
       setSel(r.data.id);
       setSub(template === 'ai' ? 'ai' : template === 'welcome' ? 'welcome' : template === 'fun' ? 'auto' : 'connect');
-      toast('Bot oluşturuldu ve topluluğa eklendi', 'ok');
+      toast('Bot oluşturuldu ve sunucuya eklendi', 'ok');
     } catch (e) {
       toast((e as Error).message, 'err');
     } finally {
@@ -80,12 +80,12 @@ export function BotsTab({ cid }: { cid: string }) {
     <>
       <h1>Botlar</h1>
       <p className="note">
-        Botlar topluluğunda üye gibi görünür, mesaj yazar ve komutlara yanıt verir. Yapay zekâ botu Claude ile konuşur; MCP bağlantısıyla Claude Desktop ya da Claude Code
-        topluluğunu doğrudan okuyup yazabilir. Botlar bu topluluğu barındıran bilgisayarda çalışır.
+        Botlar sunucunda üye gibi görünür, mesaj yazar ve komutlara yanıt verir. Yapay zekâ botu Claude ile konuşur; MCP bağlantısıyla Claude Desktop ya da Claude Code
+        sunucunu doğrudan okuyup yazabilir. Botlar bu sunucuyu barındıran bilgisayarda çalışır.
       </p>
       {bots.length > 0 && (
         <>
-          <h3>Bu topluluktaki botlar ({bots.length})</h3>
+          <h3>Bu sunucudaki botlar ({bots.length})</h3>
           <div className="list-card">
             {bots.map((b) => (
               <button key={b.id} className="lc-row bot-row" onClick={() => (setSel(b.id), setSub('general'))}>
@@ -215,7 +215,7 @@ function GeneralPane({ cid, bot, onDeleted }: { cid: string; bot: BotView; onDel
       <button
         className="btn danger sm"
         onClick={() =>
-          confirmDialog(`"${bot.user.name}" silinsin mi?`, 'Bot topluluktan çıkarılır, belirteci geçersiz olur. Gönderdiği mesajlar kalır.', async () => {
+          confirmDialog(`"${bot.user.name}" silinsin mi?`, 'Bot sunucudan çıkarılır, belirteci geçersiz olur. Gönderdiği mesajlar kalır.', async () => {
             await request(cid, { t: 'bot.delete', cid, id: bot.id }).catch((e: Error) => toast(e.message, 'err'));
             onDeleted();
           }, 'Sil')
@@ -259,7 +259,7 @@ function AiPane({ cid, bot }: { cid: string; bot: BotView }) {
     setTest(null);
     try {
       const conn = connFor(cid);
-      if (!conn) throw new Error('Sunucuya bağlı değil');
+      if (!conn) throw new Error('Bağlantı yok');
       const r = await conn.request<{ data: string }>({ t: 'bot.test', cid, id: bot.id }, 90_000);
       setTest({ ok: true, text: r.data });
     } catch (e) {
@@ -293,7 +293,7 @@ function AiPane({ cid, bot }: { cid: string; bot: BotView }) {
           <a href="https://platform.claude.com/settings/keys" onClick={(e) => (e.preventDefault(), window.kovan.openExternal('https://platform.claude.com/settings/keys'))}>
             platform.claude.com
           </a>{' '}
-          üzerinden alabilirsin. Kullanım, anahtarın sahibinin hesabından ücretlendirilir. Anahtar bu topluluğu barındıran bilgisayarda şifreli saklanır ve kimseye gösterilmez.
+          üzerinden alabilirsin. Kullanım, anahtarın sahibinin hesabından ücretlendirilir. Anahtar bu sunucuyu barındıran bilgisayarda şifreli saklanır ve kimseye gösterilmez.
         </p>
       )}
       <div className="copy-row">
@@ -452,7 +452,7 @@ function AutoPane({ cid, bot }: { cid: string; bot: BotView }) {
       <h3>Otomatik yanıtlar</h3>
       <p className="note">
         Bir mesaj kurala uyarsa bot yanıt verir ya da tepki ekler. Yanıtta kullanabileceklerin: <code>{'{kullanıcı}'}</code> (anar), <code>{'{ad}'}</code>, <code>{'{kanal}'}</code>,{' '}
-        <code>{'{topluluk}'}</code>, <code>{'{üye_sayısı}'}</code>, <code>{'{argüman}'}</code> (komuttan sonra yazılan), <code>{'{zar}'}</code>, <code>{'{sayı}'}</code>,{' '}
+        <code>{'{sunucu}'}</code>, <code>{'{üye_sayısı}'}</code>, <code>{'{argüman}'}</code> (komuttan sonra yazılan), <code>{'{zar}'}</code>, <code>{'{sayı}'}</code>,{' '}
         <code>{'{rastgele:a|b|c}'}</code>, <code>{'{saat}'}</code>, <code>{'{tarih}'}</code>.
       </p>
       {rules.map((r, i) => (
@@ -521,7 +521,7 @@ function WelcomePane({ cid, bot }: { cid: string; bot: BotView }) {
         <textarea rows={4} maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} onBlur={() => text !== bot.welcome.text && update(cid, bot.id, { welcome: { text } })} />
       </label>
       <p className="note">
-        <code>{'{kullanıcı}'}</code> yeni üyeyi anar, <code>{'{ad}'}</code> adını yazar, <code>{'{topluluk}'}</code> ve <code>{'{üye_sayısı}'}</code> da kullanılabilir.
+        <code>{'{kullanıcı}'}</code> yeni üyeyi anar, <code>{'{ad}'}</code> adını yazar, <code>{'{sunucu}'}</code> ve <code>{'{üye_sayısı}'}</code> da kullanılabilir.
       </p>
     </div>
   );
@@ -596,7 +596,7 @@ function ConnectPane({ cid, bot, freshToken }: { cid: string; bot: BotView; fres
   return (
     <div className="bot-pane">
       <p className="note">
-        MCP (Model Context Protocol), yapay zekâ uygulamalarının dış araçlara bağlanma yolu. Bu botu Claude Desktop'a ya da Claude Code'a eklediğinde, Claude bu bot adına topluluğundaki
+        MCP (Model Context Protocol), yapay zekâ uygulamalarının dış araçlara bağlanma yolu. Bu botu Claude Desktop'a ya da Claude Code'a eklediğinde, Claude bu bot adına sunucundaki
         kanalları okuyabilir, mesaj yazabilir, tepki ekleyebilir ve yeni mesajları bekleyip yanıtlayabilir. API anahtarı gerekmez; Claude aboneliğinle çalışır.
       </p>
       <Row title="MCP ve API erişimi" sub="Kapatırsan belirteçle bağlanan hiçbir uygulama bu botu kullanamaz.">
@@ -640,7 +640,7 @@ function ConnectPane({ cid, bot, freshToken }: { cid: string; bot: BotView; fres
       <h3>Diğer MCP istemcileri (HTTP)</h3>
       <CodeBox label="Adres ve başlık" text={httpJson} secret={token} />
       <p className="note">
-        Adres: <code>{url}</code>. Naphian kapalıyken ya da bu bilgisayardan topluluğu barındıran bilgisayara ulaşılamıyorsa bağlantı kurulmaz.
+        Adres: <code>{url}</code>. Naphian kapalıyken ya da bu bilgisayardan sunucuyu barındıran bilgisayara ulaşılamıyorsa bağlantı kurulmaz.
       </p>
 
       <h3>Kendi kodunla (REST API)</h3>

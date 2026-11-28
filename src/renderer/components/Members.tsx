@@ -26,7 +26,7 @@ const Row = memo(function Row({ c, uid, user, status, name, color, me, showIcons
             {name}
           </NameText>
           {icon && <span className="role-icon">{icon}</span>}
-          {c.ownerId === uid && <span className="owner-crown" title="Topluluk sahibi">♛</span>}
+          {c.ownerId === uid && <span className="owner-crown" title="Sunucu sahibi">♛</span>}
           {isTimedOut(mem) && <Clock size={12} className="timeout-icon" aria-label="Zaman aşımında" />}
           {blocked && <span className="tag-blocked">ENGELLİ</span>}
           {uid === 'kovan-asistan' && <span className="tag-bot">ASİSTAN</span>}

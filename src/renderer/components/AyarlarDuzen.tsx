@@ -305,7 +305,7 @@ export function HesabimTab({ git }: { git: (tab: string) => void }) {
     window.addEventListener('xan:giris', degisti);
     return () => window.removeEventListener('xan:giris', degisti);
   }, [online]);
-  const yok = <span className="an-soluk">{online ? 'Belirlenmedi' : 'Sunucuya bağlıyken görünür'}</span>;
+  const yok = <span className="an-soluk">{online ? 'Belirlenmedi' : 'Bağlıyken görünür'}</span>;
   return (
     <>
       <h1>Hesabım</h1>
@@ -315,7 +315,7 @@ export function HesabimTab({ git }: { git: (tab: string) => void }) {
           {me.name}
         </Satir>
         <Satir ad="Etiket" dugme="Düzenle" onDugme={() => git('profile')}>
-          {me.tag ? <TagText user={me} /> : <span className="an-soluk">Sunucuya bağlıyken görünür</span>}
+          {me.tag ? <TagText user={me} /> : <span className="an-soluk">Naphian'a bağlıyken görünür</span>}
         </Satir>
         <Satir ad="Kullanıcı adı" dugme={bilgi?.username ? 'Düzenle' : 'Belirle'} onDugme={girisAc} kapali={!online}>
           {bilgi?.username || yok}
@@ -353,7 +353,7 @@ export function HesabimTab({ git }: { git: (tab: string) => void }) {
           <span className="an-soluk">Bu bilgisayardan çıkıp giriş ekranına dön.</span>
         </Satir>
       </div>
-      {me.misafir && <p className="note">Misafir hesap topluluk kuramaz, arkadaş ekleyemez, dosya gönderemez. Yukarıdan e-postanı doğrulayınca bu kısıtlar kalkar.</p>}
+      {me.misafir && <p className="note">Misafir hesap sunucu kuramaz, arkadaş ekleyemez, dosya gönderemez. Yukarıdan e-postanı doğrulayınca bu kısıtlar kalkar.</p>}
     </>
   );
 }

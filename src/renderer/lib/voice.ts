@@ -825,7 +825,7 @@ export async function joinVoice(cid: ID, ch: ID) {
     const st = useStore.getState();
     const h = st.commHost[cid];
     if (!h) return;
-    if (st.conns[h]?.status !== 'online') return void toast('Sunucuya bağlı değilsin. Bağlantı gelince yeniden dene.', 'err');
+    if (st.conns[h]?.status !== 'online') return void toast('Bağlantın yok. Bağlantı gelince yeniden dene.', 'err');
   }
   if (V().ch) leaveVoice(true);
   rejoin = null;

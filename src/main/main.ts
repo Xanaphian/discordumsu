@@ -811,13 +811,13 @@ function registerIpc() {
     try {
       if (!/^https?:\/\//i.test(server)) throw new Error('Sunucu adresi geçersiz.');
       const ex = hub.exportCommunity(cid, config.profile.id);
-      if (!ex) throw new Error('Bu topluluğu yalnızca sahibi taşıyabilir.');
+      if (!ex) throw new Error('Bu sunucuyu yalnızca sahibi taşıyabilir.');
       const base = server.replace(/\/+$/, '');
       const auth = { 'x-kovan-user': config.profile.id, 'x-kovan-secret': hostSecret(server) };
       const body = [JSON.stringify(ex.head), ...ex.lines()].join('\n');
       const r = await fetch(base + '/import', { method: 'POST', headers: { ...auth, 'content-type': 'application/x-ndjson' }, body });
       const j = (await r.json().catch(() => ({}))) as { error?: string };
-      if (!r.ok) throw new Error(j.error || (r.status === 401 ? 'Sunucu seni tanımadı; önce sunucuya bağlan.' : r.status === 413 ? 'Topluluk çok büyük.' : `Sunucu hatası (${r.status}).`));
+      if (!r.ok) throw new Error(j.error || (r.status === 401 ? 'Naphian seni tanımadı; önce Naphian\'a bağlan.' : r.status === 413 ? 'Sunucu çok büyük.' : `Naphian hatası (${r.status}).`));
       let failed = 0;
       for (const f of ex.head.files) {
         try {

@@ -21,21 +21,21 @@ export function kisayolGruplari(): KisayolGrubu[] {
     {
       title: 'Gezinme',
       items: [
-        { keys: [`${M}+K`], label: 'Hızlı geçiş: kanal, topluluk ya da kişi bul' },
+        { keys: [`${M}+K`], label: 'Hızlı geçiş: kanal, sunucu ya da kişi bul' },
         { keys: ['Alt+↑', 'Alt+↓'], label: 'Önceki / sonraki kanal' },
         { keys: ['Alt+Shift+↑', 'Alt+Shift+↓'], label: 'Önceki / sonraki okunmamış kanal' },
-        { keys: [`${M}+Alt+↑`, `${M}+Alt+↓`], label: 'Önceki / sonraki topluluk', tags: 'sunucu' },
-        { keys: [`${M}+F`], label: 'Bu toplulukta mesaj ara' },
+        { keys: [`${M}+Alt+↑`, `${M}+Alt+↓`], label: 'Önceki / sonraki sunucu', tags: 'sunucu' },
+        { keys: [`${M}+F`], label: 'Bu sunucuda mesaj ara' },
         { keys: [`${M}+P`], label: 'Sabitlenmiş mesajlar' },
         { keys: [`${M}+U`], label: 'Üye listesini aç / kapat' },
-        { keys: [`${M}+Shift+N`], label: 'Topluluk oluştur' },
+        { keys: [`${M}+Shift+N`], label: 'Sunucu oluştur' },
       ],
     },
     {
       title: 'Mesajlar',
       items: [
         { keys: ['Esc'], label: 'Kanalı okundu say', tags: 'okunmamış' },
-        { keys: ['Shift+Esc'], label: 'Topluluğun tamamını okundu say' },
+        { keys: ['Shift+Esc'], label: 'Sunucunun tamamını okundu say' },
         { keys: ['↑'], label: 'Boş kutudayken son mesajını düzenle' },
         { keys: ['Shift+Enter'], label: 'Yeni satır' },
         { keys: [`${M}+B`, `${M}+I`], label: 'Kalın / eğik yazı' },

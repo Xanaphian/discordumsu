@@ -43,7 +43,7 @@ export function StatsModal({ cid }: { cid: ID }) {
       <div className="modal-head st-head">
         <CommunityIcon c={c} size={36} />
         <div className="st-title">
-          <h2>Topluluk istatistikleri</h2>
+          <h2>Sunucu istatistikleri</h2>
           <p>{c.name} · son {days} gün</p>
         </div>
         <div className="tl-seg st-range">

@@ -143,7 +143,7 @@ export async function enterSpace(cid: ID, ch: ID) {
   if (SP().ch) exitSpace();
   host = st.commHost[cid] || null;
   if (!host || st.conns[host]?.status !== 'online') {
-    toast('Bu topluluğun sunucusuna bağlı değilsin.', 'err');
+    toast('Bu sunucunun bağlı olduğu adrese bağlı değilsin.', 'err');
     return;
   }
   live.avatars.clear();

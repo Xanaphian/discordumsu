@@ -538,5 +538,5 @@ export const bannerCropOpts = (h?: number): CropOpts => ({
 });
 export const BG_CROP: CropOpts = { title: 'Profil arka planı', aspect: 330 / 470, outW: 660, max: BG_MAX, keepGif: true, hint: 'Profil kartının arkasında bu kısım görünür.' };
 export const AVATAR_CROP: CropOpts = { title: 'Profil resmi', aspect: 1, outW: 256, max: 120_000, round: true, hint: 'Yuvarlak çerçevenin içi profil resmin olur.' };
-export const ICON_CROP: CropOpts = { title: 'Topluluk simgesi', aspect: 1, outW: 256, max: 120_000, hint: 'Sol şeritte ve davetlerde bu kısım görünür.' };
+export const ICON_CROP: CropOpts = { title: 'Sunucu simgesi', aspect: 1, outW: 256, max: 120_000, hint: 'Sol şeritte ve davetlerde bu kısım görünür.' };
 export const BOT_CROP: CropOpts = { title: 'Bot resmi', aspect: 1, outW: 160, max: 100_000, round: true };

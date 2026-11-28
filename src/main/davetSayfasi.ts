@@ -60,7 +60,7 @@ export function invitePageHeaders(nonce: string): Record<string, string> {
 export function invitePage(info: InviteInfo | null, code: string, nonce: string): string {
   const appLink = `${INVITE_APP_SCHEME}://davet/${code}`;
   const link = `${INVITE_LINK_BASE}/${code}`;
-  const title = info ? `${info.name} topluluğuna katıl` : 'Davet geçersiz';
+  const title = info ? `${info.name} sunucusuna katıl` : 'Davet geçersiz';
   const desc = info
     ? `${info.about ? info.about + ' · ' : ''}${info.online} çevrimiçi, ${info.members} üye. Naphian'da sohbete katıl.`
     : 'Bu davet bağlantısı geçersiz ya da süresi dolmuş.';
@@ -76,7 +76,7 @@ export function invitePage(info: InviteInfo | null, code: string, nonce: string)
       : `<div class="ic tx">${esc(initials(info.name))}</div>`
     : `<div class="ic tx bad">!</div>`;
   const body = info
-    ? `<p class="k">Bir topluluğa davet edildin</p>
+    ? `<p class="k">Bir sunucuya davet edildin</p>
       <h1>${esc(info.name)}</h1>
       ${info.about ? `<p class="ab">${esc(info.about)}</p>` : ''}
       <p class="st"><span class="pl"><i class="on"></i>${info.online} çevrimiçi</span><span class="pl"><i></i>${info.members} üye</span></p>
@@ -84,7 +84,7 @@ export function invitePage(info: InviteInfo | null, code: string, nonce: string)
       <p class="n" id="not">Uygulama kuruluysa düğmeye basınca açılır.</p>
       <div class="sep"><span>uygulaman yok mu?</span></div>
       <a class="b ik" href="${esc(DOWNLOAD_URL)}" rel="noopener">Naphian'ı indir</a>
-      <p class="n kc">Uygulamada <b>Bir topluluğa katıl</b> kutusuna bu bağlantıyı da yapıştırabilirsin<code>${esc(link.replace(/^https?:\/\//, ''))}</code></p>`
+      <p class="n kc">Uygulamada <b>Bir sunucuya katıl</b> kutusuna bu bağlantıyı da yapıştırabilirsin<code>${esc(link.replace(/^https?:\/\//, ''))}</code></p>`
     : `<h1>Davet geçersiz</h1>
       <p class="ab">Bu davet bağlantısı geçersiz ya da süresi dolmuş. Seni davet eden kişiden yeni bir bağlantı iste.</p>
       <a class="b ik" href="${esc(DOWNLOAD_URL)}" rel="noopener">Naphian'ı indir</a>`;

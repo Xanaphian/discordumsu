@@ -399,7 +399,7 @@ async function appChecks({ comm, text, voice, bots }) {
   // ana sayfa bölümleri ve özel mesaj
   must(await click('.pt-home'), 'ana sayfa düğmesi yok');
   await sleep(600);
-  for (const t of ['Arkadaşlar', 'Topluluklar', 'Sosyal']) {
+  for (const t of ['Arkadaşlar', 'Sunucular', 'Sosyal']) {
     await click('.sidebar .ch-row, .sidebar .side-item, .sidebar button', t);
     await sleep(450);
     await healthy('ana sayfa > ' + t);

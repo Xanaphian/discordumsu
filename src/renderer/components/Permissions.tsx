@@ -20,17 +20,17 @@ export const PERM_GROUPS: { title: string; perms: PermDef[] }[] = [
       { bit: Perm.VIEW_CHANNEL, label: 'Kanalları görüntüle', sub: 'Kanalları görür, mesajları okur. Kapatınca kanal listeden tamamen gizlenir.' },
       { bit: Perm.MANAGE_CHANNELS, label: 'Kanalları yönet', sub: 'Kanal ve kategori oluşturur, düzenler, siler; duyuru kanallarına yazar.' },
       { bit: Perm.MANAGE_ROLES, label: 'Rolleri yönet', sub: 'Kendi en yüksek rolünün altındaki rolleri oluşturur, düzenler ve üyelere verir. Kanal izinlerini değiştirir.' },
-      { bit: Perm.MANAGE_COMMUNITY, label: 'Topluluğu yönet', sub: 'Ad, simge, açıklama, otomatik moderasyon ve davet ayarlarını değiştirir.' },
-      { bit: Perm.VIEW_AUDIT_LOG, label: 'Denetim kaydını görüntüle', sub: 'Toplulukta kimin hangi yönetim işlemini yaptığını görür.' },
+      { bit: Perm.MANAGE_COMMUNITY, label: 'Sunucuyu yönet', sub: 'Ad, simge, açıklama, otomatik moderasyon ve davet ayarlarını değiştirir.' },
+      { bit: Perm.VIEW_AUDIT_LOG, label: 'Denetim kaydını görüntüle', sub: 'Sunucuda kimin hangi yönetim işlemini yaptığını görür.' },
       { bit: Perm.CREATE_INVITE, label: 'Davet oluştur', sub: 'Davet bağlantısını görür ve paylaşır.' },
     ],
   },
   {
     title: 'Üyelik',
     perms: [
-      { bit: Perm.CHANGE_NICKNAME, label: 'Takma ad değiştir', sub: 'Bu topluluktaki kendi takma adını değiştirir.' },
+      { bit: Perm.CHANGE_NICKNAME, label: 'Takma ad değiştir', sub: 'Bu sunucudaki kendi takma adını değiştirir.' },
       { bit: Perm.MANAGE_NICKNAMES, label: 'Takma adları yönet', sub: 'Kendinden düşük roldeki üyelerin takma adını değiştirir.' },
-      { bit: Perm.KICK, label: 'Üyeleri at', sub: 'Kendinden düşük roldeki üyeleri topluluktan çıkarır. Davetle geri dönebilirler.' },
+      { bit: Perm.KICK, label: 'Üyeleri at', sub: 'Kendinden düşük roldeki üyeleri sunucudan çıkarır. Davetle geri dönebilirler.' },
       { bit: Perm.BAN, label: 'Üyeleri yasakla', sub: 'Üyeleri kalıcı olarak çıkarır; yasak kaldırılana kadar geri katılamazlar.' },
       { bit: Perm.TIMEOUT, label: 'Zaman aşımı uygula', sub: 'Üyeyi belirli bir süre susturur: yazamaz, tepki ekleyemez, sesli kanala giremez.' },
     ],
@@ -214,7 +214,7 @@ export function OverwriteEditor({ c, list, onChange, scope, canEdit }: { c: Comm
               </button>
             )}
           </div>
-          {sel === c.id && <p className="note">@herkes için yapılan ayarlar topluluktaki tüm üyeleri etkiler. Rol ve üye ayarları bunun üstüne yazar.</p>}
+          {sel === c.id && <p className="note">@herkes için yapılan ayarlar sunucudaki tüm üyeleri etkiler. Rol ve üye ayarları bunun üstüne yazar.</p>}
           {groups.map((g) => (
             <div key={g.title} className="ow-group">
               <h3>{g.title}</h3>

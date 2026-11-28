@@ -80,10 +80,10 @@ export function cleanImportedCommunity(raw: unknown, ownerId: ID): ImportedCommu
   const c = raw as Partial<ImportedCommunity> | null;
   const bad = 'Paket bozuk.';
   if (!c || typeof c !== 'object' || typeof c.id !== 'string' || !SAFE_ID.test(c.id)) return bad;
-  if (c.ownerId !== ownerId) return 'Yalnızca topluluğun sahibi taşıyabilir.';
+  if (c.ownerId !== ownerId) return 'Yalnızca sunucunun sahibi taşıyabilir.';
   if (!Array.isArray(c.channels) || !Array.isArray(c.members) || !Array.isArray(c.roles)) return bad;
   const cats = Array.isArray(c.categories) ? c.categories : [];
-  if (c.channels.length > 500 || cats.length > 100 || c.roles.length > 250 || c.members.length > 20_000) return 'Topluluk taşınamayacak kadar büyük.';
+  if (c.channels.length > 500 || cats.length > 100 || c.roles.length > 250 || c.members.length > 20_000) return 'Sunucu taşınamayacak kadar büyük.';
 
   // ---- roller ----
   const roles: Role[] = [];
@@ -196,7 +196,7 @@ export function cleanImportedCommunity(raw: unknown, ownerId: ID): ImportedCommu
 
   const out: ImportedCommunity = {
     id: c.id,
-    name: name(c.name, 48) || 'Topluluk',
+    name: name(c.name, 48) || 'Sunucu',
     color: HEX.test(String(c.color)) ? String(c.color) : '#f5a524',
     ownerId,
     createdAt: num(c.createdAt, 0, NOW_MAX, Date.now()),

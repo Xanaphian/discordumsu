@@ -136,8 +136,8 @@ export function useBadges(uid: string, c: Community | undefined, profile?: Profi
   const out: Badge[] = [];
   if (uid === 'kovan-asistan') out.push({ id: 'bot', label: 'Asistan', icon: <Sparkles size={14} /> });
   else if (bot) out.push({ id: 'bot', label: 'Bot', icon: <Bot size={14} /> });
-  if (c?.ownerId === uid) out.push({ id: 'owner', label: 'Topluluk sahibi', icon: <Crown size={14} /> });
-  else if (ownsAny) out.push({ id: 'founder', label: 'Topluluk kurucusu', icon: <Crown size={14} /> });
+  if (c?.ownerId === uid) out.push({ id: 'owner', label: 'Sunucu sahibi', icon: <Crown size={14} /> });
+  else if (ownsAny) out.push({ id: 'founder', label: 'Sunucu kurucusu', icon: <Crown size={14} /> });
   if (/^[0-9a-z]{14}$/.test(uid) && idTime(uid) < Date.UTC(2027, 0, 1)) out.push({ id: 'early', label: 'İlk gelenlerden (2026)', icon: <Sparkles size={14} /> });
   if (isBirthday(profile)) out.push({ id: 'bday', label: 'Bugün doğum günü!', icon: <Cake size={14} /> });
   return out;
@@ -336,7 +336,7 @@ export function ProfileCard({ uid, user, status, c, variant, isMe, onClose, disp
         )}
         {member && (
           <div>
-            <h4>Topluluğa katıldı</h4>
+            <h4>Sunucuya katıldı</h4>
             <span>{fmtDay(member.joinedAt)}</span>
           </div>
         )}
@@ -429,7 +429,7 @@ export function ProfileCard({ uid, user, status, c, variant, isMe, onClose, disp
               </button>
               {!isMe && mutual.length > 0 && (
                 <button className={cx(tab === 'mutual' && 'on')} onClick={() => setTab('mutual')}>
-                  Ortak topluluklar · {mutual.length}
+                  Ortak sunucular · {mutual.length}
                 </button>
               )}
             </div>

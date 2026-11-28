@@ -293,7 +293,7 @@ export function App() {
         yeniHesap ? <Onboarding baslangic={1} onFinish={kayitTamamla} onBack={() => setYeniHesap(false)} /> : <GirisEkrani onYeniHesap={() => setYeniHesap(true)} />
       ) : (
         <div className={IS_MOBILE ? `shell mob-${mobPanel}` : 'shell'}>
-          <HataSiniri name="topluluk listesi">
+          <HataSiniri name="sunucu listesi">
             <ServerRail />
           </HataSiniri>
           <HataSiniri name="kenar çubuğu" resetKey={String(where)}>
