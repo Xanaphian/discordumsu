@@ -291,8 +291,11 @@ const ChannelRow = memo(function ChannelRow({
       {ch.type === 'site' && <SiteViewers c={c} chId={ch.id} />}
     </>
   );
-  // odalar (ses, site) bir çerçevenin içinde: altındaki kişiler odaya ait görünür, kişi kartlarıyla karışmaz
-  return room ? <div className={cx('room-box', (active || inVoice) && 'on', (occupants > 0 || viewers > 0) && 'occupied')}>{body}</div> : body;
+  // odalar (ses, site) bir çerçevenin içinde: altındaki kişiler odaya ait görünür, kişi kartlarıyla karışmaz.
+  // v1.78: yazı kanalları da aynı çerçeveyi taşır (text-box), ses kartlarıyla tutarlı görünsün
+  if (!room)
+    return <div className={cx('room-box', 'text-box', active && 'on', unread && !active && !muted && 'unread', muted && 'muted')}>{body}</div>;
+  return <div className={cx('room-box', (active || inVoice) && 'on', (occupants > 0 || viewers > 0) && 'occupied')}>{body}</div>;
 });
 
 export function ChannelSidebar({ c }: { c: Community }) {
