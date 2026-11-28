@@ -212,7 +212,7 @@ export function AyarKabugu({ nav, tab, setTab, children, footer }: { nav: AyarKa
                         <button key={i} className={cx('an-alt-item', i === etkin && 'an-on')} onClick={() => {
                             secilen.current = i;
                             setEtkin(i);
-                            b.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            b.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
                           }}
                         >
                           {b.text}
