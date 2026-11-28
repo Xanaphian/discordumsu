@@ -3,7 +3,7 @@
 import { buildNoiseChain, noiseModeOf, browserNS, onNoiseFallback, dfLoaded, type NoiseChain, type NoiseMode } from './ses/gurultu';
 import { create } from 'zustand';
 import { canIn, Perm, type Channel, type Community, type ID, type VoiceMember } from '../../shared/protocol';
-import { useStore, voiceHooks, cmd, toast, request, connFor } from './store';
+import { useStore, voiceHooks, cmd, toast, request, connFor, leftVoiceRoom } from './store';
 import { FEAT_ICE, type IceInfo } from '../../shared/ekler';
 import { playSound, setSoundSink } from './sound';
 import { pencere } from './gorunurluk';
@@ -585,7 +585,9 @@ voiceHooks.onRoom = (h, ch, members) => {
   if (!members.some((m) => m.sessionId === mySid)) {
     // Sunucu bizi odadan çıkardı (zaman aşımı, yetki değişikliği). Eskiden uygulama "Ses bağlı" görünmeye,
     // mikrofon açık kalmaya devam ediyordu.
+    const cid = V().cid;
     leaveVoice(true);
+    if (cid) leftVoiceRoom(cid, ch);
     toast('Ses odasından çıkarıldın.', 'info');
     if (ST().sounds) playSound('leave');
     return;
@@ -873,6 +875,7 @@ export async function joinVoice(cid: ID, ch: ID) {
 
 export function leaveVoice(silent = false) {
   const ch = V().ch;
+  const cid = V().cid;
   if (!ch) return;
   joinSeq++;
   // bağlantı zaten koptuysa "bağlı değil" uyarısı çıkarmadan geç (sunucu oturum kapanınca odadan kendisi düşürür)
@@ -900,6 +903,8 @@ export function leaveVoice(silent = false) {
   window.kovan.inCall(false);
   setV({ ch: null, cid: null, state: 'idle', speaking: {}, media: {}, cam: null, screen: null, screenLabel: null, ping: null });
   if (!silent && ST().sounds) playSound('leave');
+  // kendin çıktıysan yazı kanalına geç (sessiz çıkışlar: başka odaya geçiş, bağlantı kopması; onlarda yerinde kal)
+  if (!silent && cid) leftVoiceRoom(cid, ch);
 }
 
 export function toggleMute() {
