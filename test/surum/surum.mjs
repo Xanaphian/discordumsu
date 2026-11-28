@@ -48,7 +48,7 @@ if (owner && repo && here && here.toLowerCase() !== `${owner}/${repo}`.toLowerCa
   errors.push(`electron-builder.yml güncellemeleri ${owner}/${repo} deposundan arıyor, ama bu depo ${here}. Kurulu uygulamalar yeni sürümleri göremez.`);
 const rt = field('releaseType');
 if (rt && rt !== 'release') errors.push(`electron-builder.yml: releaseType "${rt}"; taslak ya da ön sürüm güncelleyiciye görünmez, "release" olmalı.`);
-if (!/artifactName:\s*Kovan-Setup-\$\{version\}\.\$\{ext\}/.test(yml)) warns.push('Kurulum dosyasının adı değişmiş; release.yml yükleme adımındaki "release/Kovan-Setup-*.exe" kalıbını da güncelle.');
+if (!/artifactName:\s*Naphian-Setup-\$\{version\}\.\$\{ext\}/.test(yml)) warns.push('Kurulum dosyasının adı değişmiş; release.yml yükleme adımındaki "release/Naphian-Setup-*.exe" kalıbını da güncelle.');
 
 // v1.71.3: görünen ad Naphian; exe adı ve veri klasörü Kovan kalmalı (yoksa kısayollar ve herkesin ayarları/oturumu kopar)
 if (!/^\s*executableName:\s*Kovan\s*$/m.test(yml)) errors.push('electron-builder.yml: win.executableName "Kovan" olmalı; exe adı değişirse kısayollar, otomatik başlatma ve bot ayarları bozulur.');

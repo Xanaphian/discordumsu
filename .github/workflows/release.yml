@@ -58,7 +58,7 @@ jobs:
           NOTES="release-notes/${{ steps.ver.outputs.v }}.md"
           [ -f "$NOTES" ] || { echo "Naphian $V" > /tmp/notes.md; NOTES=/tmp/notes.md; }
           gh release create "$V" --target "$GITHUB_SHA" --title "Naphian $V" --notes-file "$NOTES" \
-            release/Kovan-Setup-*.exe release/Kovan-Setup-*.exe.blockmap release/latest.yml
+            release/Naphian-Setup-*.exe release/Naphian-Setup-*.exe.blockmap release/latest.yml
       - if: steps.exists.outputs.skip != '1'
         name: Güncelleme düğmesi bu sürümü görüyor mu
         shell: bash

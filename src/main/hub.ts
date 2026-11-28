@@ -337,7 +337,7 @@ export class Hub {
     this.importMax = Math.max(1, opts.importMaxMb ?? 64) * 1024 * 1024;
     this.ekOpts = opts.ek || {};
     this.girisOpts = opts.giris || {};
-    if (this.serverMode) this.ownerName = 'Kovan';
+    if (this.serverMode) this.ownerName = 'Naphian';
     this.bots = new BotManager(this.botHost());
   }
 

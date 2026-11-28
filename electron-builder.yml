@@ -21,11 +21,12 @@ win:
   target:
     - target: nsis
       arch: [x64]
-  icon: build/icon.png
+  # N'li Naphian logosu; .ico içinde 16–32 px boyları ayrı çizildi (dalgasız, büyük N)
+  icon: build/icon.ico
   # exe dosyasının adı Kovan.exe kalır: masaüstü/görev çubuğu kısayolları, otomatik başlatma ve Claude Desktop
   # bot ayarları bu yolu gösteriyor. Görünen ad (kurulum, kısayol, Görev Yöneticisi) productName'den gelir.
   executableName: Kovan
-  artifactName: Kovan-Setup-${version}.${ext}
+  artifactName: Naphian-Setup-${version}.${ext}
   signAndEditExecutable: true
 nsis:
   oneClick: false

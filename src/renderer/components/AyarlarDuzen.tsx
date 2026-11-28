@@ -194,7 +194,7 @@ export function AyarKabugu({ nav, tab, setTab, children, footer }: { nav: AyarKa
             </div>
           ) : (
             nav.map((n) => {
-              const head = n.group !== lastGroup ? ((lastGroup = n.group), <div key={'g' + n.group} className="an-grup">{n.group}</div>) : null;
+              const head = n.group !== lastGroup ? ((lastGroup = n.group), <div key={'g' + n.group} className="an-grup" lang={n.group === 'Naphian' ? 'en' : undefined}>{n.group}</div>) : null;
               const I = n.icon;
               const on = tab === n.id;
               return (

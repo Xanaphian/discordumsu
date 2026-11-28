@@ -1034,7 +1034,7 @@ function onFrame(host: string, f: ServerFrame) {
           if (cid && s.commHost[cid] === host) delete voice[ch];
         }
         return {
-          conns: { ...s.conns, [host]: { ...(s.conns[host] || { host, local: false }), status: 'online', hubId: f.hubId, hubName: f.hubName, feats: f.feats || [] } },
+          conns: { ...s.conns, [host]: { ...(s.conns[host] || { host, local: false }), status: 'online', hubId: f.hubId, hubName: f.hubName === 'Kovan' ? 'Naphian' : f.hubName, feats: f.feats || [] } },
           presence: { ...s.presence, ...f.presence },
           lastIds: { ...s.lastIds, ...f.lastIds },
           voice: { ...voice, ...f.voice },
