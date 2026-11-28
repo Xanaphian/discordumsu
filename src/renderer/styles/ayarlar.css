@@ -462,3 +462,15 @@ html:not(.mobil) .settings.ayar-yeni .settings-content {
   zoom: 1.1;
   padding-bottom: 45vh;
 }
+
+/* v1.72.5: kapatma düğmesi yapışkan iz çubuğunun sağında, kaydırınca kaybolmaz */
+.settings.ayar-yeni .an-iz .settings-close.an-kapat {
+  position: static;
+  margin: 0 -14px 0 auto;
+  flex: none;
+}
+.settings.ayar-yeni .an-iz .settings-close.an-kapat svg {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+}

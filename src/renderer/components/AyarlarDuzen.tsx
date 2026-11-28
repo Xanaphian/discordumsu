@@ -252,13 +252,19 @@ export function AyarKabugu({ nav, tab, setTab, children, footer }: { nav: AyarKa
                 <span>{basliklar[etkin].text}</span>
               </>
             )}
+            {/* kapatma düğmesi yapışkan iz çubuğunda: aşağı kaydırınca da sağ üstte kalır */}
+            <button className="settings-close an-kapat" onClick={close} aria-label="Kapat (Esc)" title="Kapat (Esc)">
+              <X size={20} />
+            </button>
           </div>
         )}
         <div className="settings-content">{children}</div>
-        <button className="settings-close" onClick={close} aria-label="Kapat">
-          <X size={20} />
-          <span>ESC</span>
-        </button>
+        {mobile && (
+          <button className="settings-close" onClick={close} aria-label="Kapat">
+            <X size={20} />
+            <span>ESC</span>
+          </button>
+        )}
       </main>
     </div>
   );
