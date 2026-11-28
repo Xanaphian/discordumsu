@@ -8,7 +8,7 @@ import { hasGame, launchGame } from './oyunAc';
 import { initActivity, configureActivity, getActivity, runningApps, stopActivity, type ActivityConfig } from './activity';
 import { spotifyConnect, spotifyDisconnect, spotifyStatus, spotifyPlay } from './spotify';
 import { Updater } from './updater';
-import { acilisAc, acilisAcik, acilisDurum, acilisKapat } from './acilis';
+import { acilisAc, acilisAcik, acilisKapat } from './acilis';
 import { lolState, lolInvite, lolAccept, steamJoin } from './gamejoin';
 import { initEkstralar, blockNotify, isPopout } from './ekstralar';
 import { initOverlay, destroyOverlay } from './overlay';
@@ -348,9 +348,7 @@ function createWindow() {
     if (buyuk) w.once('show', () => w.maximize());
   } else {
     anaHazir = goster;
-    acilisDurum('Arayüz yükleniyor');
     w.once('ready-to-show', () => {
-      acilisDurum('Hazırlanıyor');
       // arayüz "hazırım" demezse (ör. bir hata) yine de en geç 5 sn sonra açılsın
       setTimeout(goster, acilisAcik() ? 5000 : 0);
     });
@@ -692,7 +690,7 @@ function simgeOnbellegiYenile() {
 
 app.whenReady().then(async () => {
   // v1.63.0: açılış ekranı her şeyden önce görünsün (gizli başlatmada gösterilmez); v1.73: en son kullanılan temanın renginde
-  if (!process.argv.includes('--hidden')) acilisAc(app.getVersion(), winIconPath(), themeBg((config.settings.theme as string) || 'destan'));
+  if (!process.argv.includes('--hidden')) acilisAc(winIconPath(), themeBg((config.settings.theme as string) || 'destan'));
   // v1.64: "Bilgisayar açılınca başlat" anahtarı Windows'taki gerçek durumu göstersin
   // (ör. Görev Yöneticisi > Başlangıç'tan kapatıldıysa ayarlarda hâlâ açık görünmesin)
   if (!isDev && process.platform === 'win32' && config.settings.openAtLogin !== undefined) {
@@ -779,9 +777,6 @@ app.whenReady().then(async () => {
   createTray();
   updater = new Updater(() => win, isDev);
   updater.dinle = (u) => {
-    if (u.state === 'checking') acilisDurum('Güncellemeler denetleniyor');
-    else if (u.state === 'none') acilisDurum('Her şey güncel');
-    else if (u.state === 'available') acilisDurum(`Yeni sürüm var: v${u.version}`);
     // v1.64: tepsi menüsünden denetlenince pencere kapalıysa sonuç bildirimle söylenir (eskiden hiçbir şey görünmüyordu)
     if (tepsidenDenetim && (u.state === 'none' || u.state === 'available' || u.state === 'error')) {
       tepsidenDenetim = false;
