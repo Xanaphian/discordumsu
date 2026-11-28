@@ -172,7 +172,8 @@ export function VoiceView({ c, ch, embedded }: { c: Community; ch: Channel; embe
   // Yayın ve liste / Klasik (sağ alttaki seçici); özel arama kutusu hep klasik
   return (
     <section className={cx('voice-view', embedded && 'embedded', designed && 'sd-on')}>
-      {!embedded && <div className="chat-header">
+      {/* v1.77.1: odadayken üstteki "Lobi · N kişi bağlı" çubuğu yok, alan görünüme katılır (Enes) */}
+      {!embedded && !inHere && <div className="chat-header">
         <span className="ch-head-icon">
             <Volume2 size={22} />
           </span>
