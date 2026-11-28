@@ -91,7 +91,7 @@ export interface Settings {
   camFps: 15 | 30 | 60;
   camMirror: boolean;
   // ses odası ana görünümü (v1.45)
-  voiceLayout: 'baloncuk' | 'akordeon' | 'klasik';
+  voiceLayout: 'baloncuk' | 'akordeon' | 'liste' | 'klasik';
   voiceDemo: boolean; // odaya yalnız sende görünen örnek kişiler
   // ekran paylaşımı
   screenRes: 720 | 1080 | 1440 | 2160 | 0; // 0 = kaynak

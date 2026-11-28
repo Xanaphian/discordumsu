@@ -1,7 +1,7 @@
-// Ses odası ana görünümü düzenleri (v1.45): Baloncuklar, Akordeon; Klasik eski ızgaradır (Media.tsx).
+// Ses odası ana görünümü düzenleri (v1.45): Baloncuklar, Akordeon, Yayın ve liste (v1.74); Klasik eski ızgaradır (Media.tsx).
 // Sağ alttaki seçiciden değişir, ayarlara kaydedilir. "Örnek kişiler" yalnız bu bilgisayarda görünen deneme kişileri ekler.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { MicOff, HeadphoneOff, LayoutGrid, Check, Users, Circle, Columns3, Grid2x2, Eye, Minimize2, Maximize2, MonitorX, Expand, LoaderCircle, X } from 'lucide-react';
+import { MicOff, HeadphoneOff, LayoutGrid, Check, Users, Circle, Columns3, Grid2x2, Eye, Minimize2, Maximize2, MonitorX, Expand, LoaderCircle, X, PanelRight, Video } from 'lucide-react';
 import { create } from 'zustand';
 import { useStore, openMenu, updateSettings } from '../lib/store';
 import { useVoice, setScreenGate } from '../lib/voice';
@@ -13,10 +13,11 @@ import { bannerBackground } from './profile/look';
 import type { ProfileBanner, ProfileExtra } from '../../shared/profile';
 import type { Community, ID, VoiceMember } from '../../shared/protocol';
 
-export type VoiceLayout = 'baloncuk' | 'akordeon' | 'klasik';
+export type VoiceLayout = 'baloncuk' | 'akordeon' | 'liste' | 'klasik';
 const LAYOUTS: { id: VoiceLayout; label: string; icon: React.ReactNode }[] = [
   { id: 'baloncuk', label: 'Baloncuklar', icon: <Circle size={16} /> },
   { id: 'akordeon', label: 'Akordeon', icon: <Columns3 size={16} /> },
+  { id: 'liste', label: 'Yayın ve liste', icon: <PanelRight size={16} /> },
   { id: 'klasik', label: 'Klasik', icon: <Grid2x2 size={16} /> },
 ];
 
@@ -440,6 +441,81 @@ function Baloncuk({ c, ps, on }: { c: Community; ps: P[]; on: string[] }) {
   );
 }
 
+// ---------------------------------------------------------------- Yayın ve liste (v1.74)
+// Solda büyük alan: yayın ya da kamera (yoksa konuşanın afişi); diğer yayın/kameralar altta küçük karolarda,
+// tıklayınca büyüğe geçer. Sağda odadaki herkes düzenli bir listede; kalabalıkta liste kayar.
+function ListeKaro({ p, on, big, onPick }: { p: P; on: string[]; big?: boolean; onPick?: () => void }) {
+  const w = !!p.scr && on.includes(p.scr.key);
+  return (
+    <div
+      className={cx('sd-lk', big && 'big', p.talk && 'talk', p.scr && 'live', w && 'watching', !!onPick && 'pick')}
+      onClick={onPick}
+    >
+      {p.scr ? <StreamFace p={p} watched={w} /> : <Back p={p} />}
+      {!p.scr && !p.stream && (
+        <span className="sd-lk-av">
+          <Avatar user={p.user} size={big ? 120 : 52} speaking={p.talk} />
+        </span>
+      )}
+      <span className="sd-lk-foot">
+        <b>{p.name}</b>
+        <Flags p={p} />
+        {p.stream && !p.scr && <span className="sd-lk-cam">KAMERA</span>}
+      </span>
+    </div>
+  );
+}
+
+function Liste({ c, ps, on }: { c: Community; ps: P[]; on: string[] }) {
+  // öne çıkacaklar: yayınlar, sonra kameralar
+  const media = useMemo(() => [...ps.filter((p) => p.scr), ...ps.filter((p) => !p.scr && p.stream)], [ps]);
+  const [sel, setSel] = useState<string | null>(null);
+  const bigP = media.find((p) => p.key === sel) || media[0] || ps.find((p) => p.talk) || ps[0];
+  const rest = media.filter((p) => p !== bigP).slice(0, 4);
+  const dense = ps.length > 10;
+  return (
+    <div className={cx('sd sd-liste', dense && 'dense')}>
+      <div className="sd-liste-main">
+        <ListeKaro p={bigP} on={on} big />
+        {rest.length > 0 && (
+          <div className="sd-liste-row">
+            {rest.map((p) => (
+              <ListeKaro key={p.key} p={p} on={on} onPick={() => setSel(p.key)} />
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="sd-liste-side">
+        <div className="sd-liste-title">ODADA · {ps.length}</div>
+        <div className="sd-liste-scroll">
+          {ps.map((p) => (
+            <div
+              key={p.key}
+              className={cx('sd-liste-row-p', p.talk && 'talk', p.m.deaf && 'dim', (p.scr || p.stream) && 'media', bigP === p && 'shown')}
+              {...handlers(c, p)}
+              onClick={p.scr || p.stream ? () => setSel(p.key) : undefined}
+            >
+              <Avatar user={p.user} size={dense ? 28 : 36} speaking={p.talk} />
+              <span className="sd-liste-who">
+                <b>{p.name}</b>
+                {!dense && (
+                  <span className="sd-sub">
+                    {p.talk && <Bars />}
+                    {p.scr ? p.m.screen || 'Yayında' : p.stream ? 'Kamera açık' : stateText(p)}
+                  </span>
+                )}
+              </span>
+              {p.scr && <span className="sd-live-tag static">CANLI</span>}
+              {p.stream && !p.scr && <Video size={15} className="sd-liste-ic" />}
+              {p.m.deaf ? <HeadphoneOff size={15} className="sd-liste-ic off" /> : p.m.muted ? <MicOff size={15} className="sd-liste-ic off" /> : null}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function DesignStage({ c, layout, people }: { c: Community; layout: VoiceLayout; people: Person[] }) {
   const demoOn = useStore((s) => s.settings.voiceDemo);
   const real = usePeople(c, people);
@@ -463,7 +539,7 @@ export function DesignStage({ c, layout, people }: { c: Community; layout: Voice
   const bigP = big ? keys.get(big) : undefined;
   return (
     <>
-      {layout === 'akordeon' ? <Akordeon c={c} ps={ps} on={on} /> : <Baloncuk c={c} ps={ps} on={on} />}
+      {layout === 'akordeon' ? <Akordeon c={c} ps={ps} on={on} /> : layout === 'liste' ? <Liste c={c} ps={ps} on={on} /> : <Baloncuk c={c} ps={ps} on={on} />}
       {bigP && <Theater p={bigP} />}
     </>
   );
