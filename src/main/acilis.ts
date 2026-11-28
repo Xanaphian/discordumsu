@@ -11,6 +11,8 @@ export const UYGULAMA_ADI = 'Naphian';
 const ZEMIN = '#0b1325';
 const GENISLIK = 640;
 const YUKSEKLIK = 280;
+/** Açılış ekranının en az görünme süresi (ms) */
+const EN_AZ_SURE = 3000;
 
 let pencere: BrowserWindow | null = null;
 let acildi = 0;
@@ -61,10 +63,10 @@ export function acilisDurum(yazi: string) {
   pencere!.webContents.executeJavaScript(`window.durum&&window.durum(${JSON.stringify(yazi)})`).catch(() => {});
 }
 
-/** Açılış ekranını kapatır. Çok hızlı açılışlarda göz kırpması olmasın diye en az ~0,9 sn görünür kalır (ana pencere bu sırada zaten yükleniyor). */
+/** Açılış ekranını kapatır. En az 3 sn görünür kalır (v1.73.1, Enes istedi; önce ~0,9 sn idi). Ana pencere bu sırada arkada yüklenir. */
 export function acilisKapat(sonra?: () => void) {
   if (!acilisAcik()) return sonra?.();
-  const bekle = Math.max(0, 900 - (Date.now() - acildi));
+  const bekle = Math.max(0, EN_AZ_SURE - (Date.now() - acildi));
   setTimeout(() => {
     sonra?.();
     // ana pencere ekrana gelsin, sonra açılış ekranı kalksın (arada boşluk görünmesin)
