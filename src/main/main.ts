@@ -691,8 +691,8 @@ function simgeOnbellegiYenile() {
 }
 
 app.whenReady().then(async () => {
-  // v1.63.0: açılış ekranı her şeyden önce görünsün (gizli başlatmada gösterilmez)
-  if (!process.argv.includes('--hidden')) acilisAc(app.getVersion(), winIconPath());
+  // v1.63.0: açılış ekranı her şeyden önce görünsün (gizli başlatmada gösterilmez); v1.73: en son kullanılan temanın renginde
+  if (!process.argv.includes('--hidden')) acilisAc(app.getVersion(), winIconPath(), themeBg((config.settings.theme as string) || 'destan'));
   // v1.64: "Bilgisayar açılınca başlat" anahtarı Windows'taki gerçek durumu göstersin
   // (ör. Görev Yöneticisi > Başlangıç'tan kapatıldıysa ayarlarda hâlâ açık görünmesin)
   if (!isDev && process.platform === 'win32' && config.settings.openAtLogin !== undefined) {

@@ -7,7 +7,7 @@ import path from 'node:path';
 
 /** Pencere başlığı (görev çubuğunda görünür) */
 export const UYGULAMA_ADI = 'Naphian';
-/** Videonun zemin rengiyle aynı; pencere açılırken beyaz kırpışma olmasın */
+/** Videonun zemin rengiyle aynı; tema bilinmezse kullanılır */
 const ZEMIN = '#0b1325';
 const GENISLIK = 640;
 const YUKSEKLIK = 280;
@@ -20,9 +20,16 @@ function klasor() {
   return path.join(__dirname.replace(/app\.asar(?=[\\/]|$)/, 'app.asar.unpacked'), 'acilis-ekrani');
 }
 
-/** Açılış ekranını açar (ana pencereden önce çağrılır) */
-export function acilisAc(surum: string, simge?: string) {
+/** Açık renkli zemin mi (açık temalarda logo koyu mürekkep gibi çizilir) */
+function acikMi(renk: string) {
+  const n = parseInt(renk.slice(1), 16);
+  return 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255) > 140;
+}
+
+/** Açılış ekranını açar (ana pencereden önce çağrılır). zemin: en son kullanılan temanın zemin rengi (v1.73) */
+export function acilisAc(surum: string, simge?: string, zemin = ZEMIN) {
   if (pencere) return;
+  if (!/^#[0-9a-f]{6}$/i.test(zemin)) zemin = ZEMIN;
   acildi = Date.now();
   pencere = new BrowserWindow({
     width: GENISLIK,
@@ -36,14 +43,14 @@ export function acilisAc(surum: string, simge?: string) {
     center: true,
     title: UYGULAMA_ADI,
     icon: simge,
-    backgroundColor: ZEMIN,
+    backgroundColor: zemin, // pencere açılırken başka renk kırpışmasın
     webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' },
   });
   pencere.once('ready-to-show', () => pencere?.show());
   pencere.on('closed', () => (pencere = null));
   pencere.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   pencere.webContents.on('will-navigate', (e) => e.preventDefault());
-  pencere.loadFile(path.join(klasor(), 'index.html'), { query: { v: surum } }).catch(() => {});
+  pencere.loadFile(path.join(klasor(), 'index.html'), { query: { v: surum, bg: zemin, acik: acikMi(zemin) ? '1' : '0' } }).catch(() => {});
 }
 
 export const acilisAcik = () => !!pencere && !pencere.isDestroyed();
