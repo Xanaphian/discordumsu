@@ -97,3 +97,58 @@ html .user-panel::after {
   color: #ff6b6b;
   background: rgba(229, 72, 77, 0.18);
 }
+
+/* v1.78 afiş yalnız üst katta (ad + etkinlik); alttaki mikrofon/kulaklık/ayarlar
+   şeridi afişe değmez, panelin düz zemininde durur. */
+html .user-panel {
+  gap: 0;
+}
+html .user-panel::after {
+  content: none;
+}
+.user-panel .up-top {
+  position: relative;
+  isolation: isolate;
+  margin: -8px -8px 0;
+  padding: 8px 8px 7px;
+  border-bottom: 1px solid var(--line-2);
+}
+.user-panel .up-top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(6, 10, 22, 0.72) 0%, rgba(6, 10, 22, 0.48) 60%, rgba(6, 10, 22, 0.3) 100%);
+}
+.user-panel .up-controls {
+  margin-top: 7px;
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: none;
+}
+.user-panel .up-controls .icon-btn {
+  color: var(--text-2);
+  filter: none;
+}
+.user-panel .up-controls .icon-btn:hover,
+.user-panel .up-controls .up-dev:hover,
+.user-panel .up-controls .up-dev.open {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+}
+.user-panel .up-controls .up-dev .icon-btn:hover {
+  background: transparent;
+}
+.user-panel .up-controls .up-chev {
+  color: var(--text-3);
+  filter: none;
+}
+.user-panel .up-controls .icon-btn.danger-on {
+  color: #e5484d;
+  background: rgba(229, 72, 77, 0.14);
+}
+.user-panel .up-controls .up-dev:hover .up-chev,
+.user-panel .up-controls .up-dev.open .up-chev {
+  color: var(--text);
+}

@@ -622,6 +622,8 @@ export function UserPanel() {
   };
   return (
     <div className="user-panel">
+      {/* v1.78: afiş yalnız üst katta; düğme şeridi afişsiz düz zeminde */}
+      <div className="up-top">
       <Banner user={me} profile={me.extra} className="up-banner" align="end" />
       <button className="up-me" onClick={statusMenu}>
         <Avatar user={me} size={42} status={me.status === 'invisible' ? 'offline' : me.status} />
@@ -642,6 +644,7 @@ export function UserPanel() {
           </div>
         </div>
       </button>
+      </div>
       <div className="up-controls">
       <div className={cx('up-dev', devMenu?.kind === 'mic' && 'open')}>
         <Tooltip text={muted ? 'Sesi aç' : 'Sustur'} side="top">
