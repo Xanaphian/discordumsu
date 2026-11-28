@@ -368,8 +368,16 @@ async function appChecks({ comm, text, voice, bots }) {
   await click('.ch-row', text[0].name);
   await sleep(400);
   await healthy('sesteyken sohbet');
+  // ses odasına bakarken çık: boş "Lobi" ekranı kalmasın, en son bakılan yazı kanalına dönülsün
+  await click('.ch-row.room-voice', voice[0].name);
+  await until(() => count('.voice-view'), 'ses odası görünümüne dönülmedi', 4000);
+  await sleep(500);
+  await shot('ses-1-odadayken.png');
   must(await click('[aria-label="Bağlantıyı kes"], .vp-leave, .vp-btn.danger'), 'sesten çıkma düğmesi yok');
   await until(async () => !(await count('[aria-label="Bağlantıyı kes"], .vp-leave, .vp-btn.danger')), 'sesten çıkılamadı');
+  await until(async () => !(await count('.voice-view')) && (await count('section.chat:not(.empty-state)')), 'sesten çıkınca yazı kanalına geçilmedi', 4000);
+  await sleep(400);
+  await shot('ses-2-cikinca-sohbet.png');
   for (const b of bots.slice(0, 2)) b.send(JSON.stringify({ t: 'vc.leave' }));
   step('uygulama: ses odasına girip çıkma');
 

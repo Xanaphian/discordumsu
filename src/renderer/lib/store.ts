@@ -1402,10 +1402,32 @@ export function selectCommunity(cid: ID | 'home') {
   }
 }
 
+/** her toplulukta en son bakılan yazı kanalı (sesten çıkınca oraya dönmek için) */
+const lastTextByComm: Record<ID, ID> = {};
+const isTextChannel = (t: ChannelType) => t === 'text' || t === 'announce';
+
 export function selectChannel(cid: ID, ch: ID) {
+  const prev = S().chanByComm[cid];
+  const chans = S().communities[cid]?.channels;
+  const prevCh = prev && chans?.find((x) => x.id === prev);
+  if (prevCh && isTextChannel(prevCh.type)) lastTextByComm[cid] = prev;
+  const next = chans?.find((x) => x.id === ch);
+  if (next && isTextChannel(next.type)) lastTextByComm[cid] = ch;
   set((s) => ({ current: cid, chanByComm: { ...s.chanByComm, [cid]: ch }, editing: null }));
   openChannel(ch);
   mobilIcerik();
+}
+
+/** Ses odasından çıkınca: o odaya bakıyorsan ortada boş "Lobi" ekranı kalmasın, topluluğun yazı kanalına geç
+ *  (en son bakılan yazı kanalı, yoksa listedeki ilk yazı kanalı; hiç yazı kanalı yoksa olduğu yerde kalır). */
+export function leftVoiceRoom(cid: ID, ch: ID) {
+  const s = S();
+  if (s.current !== cid || s.chanByComm[cid] !== ch) return;
+  const c = s.communities[cid];
+  if (!c || c.dm) return;
+  const last = lastTextByComm[cid];
+  const target = (last && c.channels.find((x) => x.id === last && isTextChannel(x.type))) || sortedChannels(c).find((x) => isTextChannel(x.type));
+  if (target) selectChannel(cid, target.id);
 }
 
 /** kanal açılmadan hemen önceki okunma noktası ("YENİ" çizgisi ve "Sen yokken" özeti için) */
