@@ -320,7 +320,7 @@
   padding-top: 26px;
   border-top: 1px solid var(--line);
   font-family: var(--font);
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -336,7 +336,7 @@
   content: '';
   flex: none;
   width: 3px;
-  height: 15px;
+  height: 17px;
   border-radius: 2px;
   background: var(--an-vurgu);
 }
@@ -454,4 +454,11 @@ html.mobil .ayar-yeni .an-satir-ad {
 /* açık temalarda panel geçişi saydam bitiyordu, arkadaki sohbet seçiliyordu: altına düz zemin */
 .settings.ayar-yeni {
   background-color: var(--bg-chat) !important;
+}
+
+/* v1.72.3: sağ taraf biraz daha büyük ve okunur; alta boşluk, böylece sondaki bölümler de
+   soldan tıklanınca kayıp ortaya gelebilir */
+html:not(.mobil) .settings.ayar-yeni .settings-content {
+  zoom: 1.1;
+  padding-bottom: 45vh;
 }
