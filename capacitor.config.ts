@@ -17,7 +17,7 @@ const config: CapacitorConfig = {
   plugins: {
     LocalNotifications: {
       smallIcon: 'ic_stat_xanaphian',
-      iconColor: '#c8aa6e',
+      iconColor: '#1e8bff',
     },
   },
 };

@@ -4,20 +4,20 @@
    ========================================================================== */
 
 /* ---------------- logo ---------------- */
+/* v1.72.3: logo artık açılış videosundaki N'li Naphian logosu (tüm temalarda aynı) */
 .logo-crab {
   position: relative;
   display: block;
   flex: none;
   border-radius: 50%;
-  background: url(../assets/logo/scuttle-dark.webp) center / 112% no-repeat;
-  background-color: color-mix(in srgb, var(--site-void-2, var(--bg-side)) 70%, transparent);
+  background: #090f25 url(../assets/logo/naphian-n.webp) center / 100% no-repeat;
   border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--site-void, #000) 55%, transparent),
     0 10px 30px -14px color-mix(in srgb, var(--accent) 80%, transparent),
-    0 0 22px -6px color-mix(in srgb, var(--arc, #0ac8b9) 45%, transparent);
+    0 0 22px -6px color-mix(in srgb, #1e8bff 45%, transparent);
 }
-/* dış halka: sitedeki gibi ince altın çizgi (küçük boyda gizli) */
+/* dış halka: ince çizgi (küçük boyda gizli) */
 .logo-crab::after {
   content: '';
   position: absolute;
@@ -28,24 +28,6 @@
 }
 .tb-brand .logo-crab::after {
   display: none;
-}
-[data-theme='kagit'] .logo-crab {
-  background-image: url(../assets/logo/scuttle-light.webp);
-}
-[data-theme='tozpembe'] .logo-crab {
-  background-image: url(../assets/logo/scuttle-tozpembe.webp);
-}
-[data-theme='siyah'] .logo-crab {
-  background-image: url(../assets/logo/scuttle-siyah.webp);
-}
-[data-theme='bej'] .logo-crab {
-  background-image: url(../assets/logo/scuttle-bej.webp);
-}
-[data-theme='bordo'] .logo-crab {
-  background-image: url(../assets/logo/scuttle-bordo.webp);
-}
-[data-theme='koyuyesil'] .logo-crab {
-  background-image: url(../assets/logo/scuttle-koyuyesil.webp);
 }
 /* açık temalarda rozet: beyaz halka + renkli gölge (sitedeki açık tema rozeti) */
 html:is([data-theme='kagit'], [data-theme='tozpembe'], [data-theme='bej']) .logo-crab {

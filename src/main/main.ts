@@ -283,6 +283,10 @@ let pendingInvite: string | null = null;
 function iconPath() {
   return path.join(__dirname, 'icon.png');
 }
+/** Pencere ve tepsi simgesi: Windows'ta küçük boylar için ayrı çizilmiş N'li .ico (16–32 px'te dalgasız, büyük N) */
+function winIconPath() {
+  return process.platform === 'win32' ? path.join(__dirname, 'icon.ico') : iconPath();
+}
 
 function restoreBounds() {
   const b = config.bounds;
@@ -309,7 +313,7 @@ function createWindow() {
     minHeight: 560,
     show: false,
     title: 'Naphian',
-    icon: iconPath(),
+    icon: winIconPath(),
     backgroundColor: themeBg(theme),
     titleBarStyle: 'hidden',
     titleBarOverlay: overlayFor(theme),
@@ -468,8 +472,7 @@ function showWindow() {
 }
 
 function createTray() {
-  const img = nativeImage.createFromPath(iconPath()).resize({ width: 16, height: 16 });
-  tray = new Tray(img);
+  tray = new Tray(process.platform === 'win32' ? winIconPath() : nativeImage.createFromPath(path.join(__dirname, 'tray.png')).resize({ width: 16, height: 16 }));
   tray.setToolTip('Naphian');
   tray.setContextMenu(
     Menu.buildFromTemplate([
@@ -650,7 +653,7 @@ app.on('web-contents-created', (_e, wc) => {
 
 app.whenReady().then(async () => {
   // v1.63.0: açılış ekranı her şeyden önce görünsün (gizli başlatmada gösterilmez)
-  if (!process.argv.includes('--hidden')) acilisAc(app.getVersion(), iconPath());
+  if (!process.argv.includes('--hidden')) acilisAc(app.getVersion(), winIconPath());
   // v1.64: "Bilgisayar açılınca başlat" anahtarı Windows'taki gerçek durumu göstersin
   // (ör. Görev Yöneticisi > Başlangıç'tan kapatıldıysa ayarlarda hâlâ açık görünmesin)
   if (!isDev && process.platform === 'win32' && config.settings.openAtLogin !== undefined) {
@@ -722,7 +725,7 @@ app.whenReady().then(async () => {
     preload: path.join(__dirname, 'preload.js'),
     indexFile: path.join(__dirname, '../renderer/index.html'),
     devUrl: isDev ? process.env.KOVAN_DEV_URL : undefined,
-    icon: iconPath(),
+    icon: winIconPath(),
     mainWin: () => win,
     look: () => {
       const t = (config.settings.theme as string) || 'destan';

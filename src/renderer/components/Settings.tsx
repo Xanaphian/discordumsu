@@ -44,7 +44,7 @@ export function Shell({ nav, tab, setTab, children, footer }: { nav: { id: strin
             </div>
           )}
           {nav.map((n) => {
-            const head = n.group && n.group !== lastGroup ? ((lastGroup = n.group), <div key={'g' + n.group} className="sn-group">{n.group}</div>) : null;
+            const head = n.group && n.group !== lastGroup ? ((lastGroup = n.group), <div key={'g' + n.group} className="sn-group" lang={n.group === 'Naphian' ? 'en' : undefined}>{n.group}</div>) : null;
             return (
               <React.Fragment key={n.id}>
                 {head}

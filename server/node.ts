@@ -153,7 +153,7 @@ hub
       hub.stop();
       process.exit(1);
     }
-    console.log(`Kovan sunucusu çalışıyor: http://${host}:${p} (veri: ${dataDir})`);
+    console.log(`Naphian sunucusu çalışıyor: http://${host}:${p} (veri: ${dataDir})`);
     setTimeout(() => hub.refreshAllSiteMeta(), 4000);
   })
   .catch((e) => {
