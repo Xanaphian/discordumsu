@@ -91,7 +91,7 @@ export interface Settings {
   camFps: 15 | 30 | 60;
   camMirror: boolean;
   // ses odası ana görünümü (v1.45)
-  voiceLayout: 'baloncuk' | 'akordeon' | 'liste' | 'klasik';
+  voiceLayout: 'liste' | 'klasik';
   voiceDemo: boolean; // odaya yalnız sende görünen örnek kişiler
   // ekran paylaşımı
   screenRes: 720 | 1080 | 1440 | 2160 | 0; // 0 = kaynak
@@ -210,7 +210,7 @@ export const DEFAULT_SETTINGS: Settings = {
   camRes: 720,
   camFps: 30,
   camMirror: true,
-  voiceLayout: 'baloncuk',
+  voiceLayout: 'liste',
   voiceDemo: false,
   screenRes: 1080,
   screenFps: 30,
@@ -549,6 +549,8 @@ function saveHosts() {
 export async function boot() {
   const [cfg, info, upd] = await Promise.all([window.kovan.getConfig(), window.kovan.info(), window.kovan.update.state()]);
   const settings: Settings = { ...DEFAULT_SETTINGS, ...(cfg.settings || {}) };
+  // v1.77: Baloncuklar ve Akordeon kalktı; onları seçmiş olanlar yeni varsayılana (Yayın ve liste) geçer
+  if (settings.voiceLayout !== 'klasik') settings.voiceLayout = 'liste';
   if (cfg.settings && !((cfg.settings as Partial<Settings>).lookRev! >= 2)) {
     // v1.7: yeni Destan görünümü bir kez varsayılan olur; Ayarlar > Görünüm'den eskisine dönülebilir.
     settings.theme = 'destan';

@@ -169,7 +169,7 @@ export function VoiceView({ c, ch, embedded }: { c: Community; ch: Channel; embe
   const others = focused ? tiles.filter((t) => t !== focused) : tiles;
   const n = tiles.length;
   const cols = n <= 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4;
-  // v1.45: Baloncuklar / Akordeon / Klasik (sağ alttaki seçici); özel arama kutusu hep klasik
+  // Yayın ve liste / Klasik (sağ alttaki seçici); özel arama kutusu hep klasik
   return (
     <section className={cx('voice-view', embedded && 'embedded', designed && 'sd-on')}>
       {!embedded && <div className="chat-header">

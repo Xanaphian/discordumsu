@@ -833,7 +833,7 @@ export async function joinVoice(cid: ID, ch: ID) {
   const st = useStore.getState();
   host = st.commHost[cid] || null;
   if (!host) return;
-  // Baloncuklar/Akordeon'da yayın sesi yalnız "Yayını izle" denince gelir; oda görünümü açık olmasa da böyle başlasın.
+  // Yayın ve liste görünümünde yayın sesi yalnız "Yayını izle" denince gelir; oda görünümü açık olmasa da böyle başlasın.
   // Klasik görünüm ve özel aramalarda kısıt yok.
   screenGate = st.settings.voiceLayout !== 'klasik' && !st.communities[cid]?.dm ? new Set() : null;
   const muted = st.settings.joinMuted || V().muted;
