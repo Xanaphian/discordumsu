@@ -796,14 +796,14 @@ function HomeSidebar() {
         {home && (
           <div className="conn-row">
             <span className={cx('dot', home.status)} />
-            <span className="conn-name">Sunucu</span>
+            <span className="conn-name">Naphian</span>
             <span className="conn-meta">{home.status === 'online' ? 'bağlı' : home.status === 'connecting' ? 'bağlanıyor' : 'çevrimdışı'}</span>
           </div>
         )}
         {remote.map((x) => (
           <div key={x.host} className="conn-row">
             <span className={cx('dot', x.status)} />
-            <span className="conn-name">{x.hubName ? `${x.hubName} sunucusu` : x.host}</span>
+            <span className="conn-name">{x.hubName || x.host}</span>
             <span className="conn-meta">{x.status === 'online' ? 'bağlı' : x.status === 'connecting' ? 'bağlanıyor' : 'çevrimdışı'}</span>
           </div>
         ))}

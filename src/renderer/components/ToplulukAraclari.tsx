@@ -199,7 +199,7 @@ export function ExploreView() {
     for (const x of items || []) m[x.cat] = (m[x.cat] || 0) + 1;
     return m;
   }, [items]);
-  // v1.74: yönettiğin ama henüz Keşfet'te olmayan sunucular (boş sayfada tek tıkla paylaşmak için)
+  // v1.75: yönettiğin ama henüz Keşfet'te olmayan sunucular (boş sayfada tek tıkla paylaşmak için)
   const communities = useStore((s) => s.communities);
   const me = useStore((s) => s.me.id);
   const shareable = useMemo(
@@ -276,7 +276,7 @@ export function ExploreView() {
   );
 }
 
-/** v1.74: tek tuşla Keşfet'te paylaş (Sunucu ayarları ve Keşfet'in boş hali) */
+/** v1.75: tek tuşla Keşfet'te paylaş (Sunucu ayarları ve Keşfet'in boş hali) */
 export function KesfetPaylas({ c, compact, onShared, onSee }: { c: Community; compact?: boolean; onShared?: () => void; onSee?: () => void }) {
   const on = !!c.listing;
   const share = () => {
